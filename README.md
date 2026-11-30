@@ -28,7 +28,7 @@ Tally: 9 BUY · 3 MAYBE · est. resale $410 · est. net $290
 
 Reply "more on 12" for details, "13 is a 30" to answer, or "wrap up" for a trip summary.
 
-Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.5.0.
+Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.5.1.
 
 ## Try it
 
@@ -82,7 +82,7 @@ Claude prices a suspect item as if genuine (labeled "if genuine"), and as the li
 
 After a quick first pass, Claude checks how fast each BUY item sells (MAYBE and PASS items are skipped, so bulk hauls stay fast): eBay sold in the last ~90 days ÷ (sold + active). 60%+ is fast, 50–59% healthy, 30–49% slower, under 30% slow. Slow sellers drop to MAYBE unless profit clears double your minimum.
 
-STR needs Claude in Chrome connected to a browser that's signed into eBay, so the counts come from your own session without bot checks. It only opens eBay search pages and never clicks buy, bid, offer, or account controls. Without a connected browser, the card says "STR: not checked" and the verdict still goes out.
+STR uses Claude in Chrome with your own browser. It only opens eBay search pages and never clicks buy, bid, offer, or account controls. If eBay shows a check or sign-in page, Claude stops and doesn't try to get past it. Without a connected browser, or after such a page, the card says "STR: not checked" and the verdict still goes out.
 
 Shipping math assumes the buyer pays shipping on every platform, plus $1 packaging per item. Say "I offer free shipping" to change it.
 

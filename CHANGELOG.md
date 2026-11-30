@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 — 2026-11-29
+
+Directory policy fix ("Instructions to bypass site defences" on 0.5.0).
+
+- STR stop conditions: on a CAPTCHA, verify, or sign-in page, stop STR for the board. No longer offers to switch to another browser after an eBay check.
+- Removed wording that framed a signed-in browser as a way to avoid eBay's bot checks (skill reference and README).
+
 ## 0.5.0 — 2026-11-27
 
 Broadens the scope from wearables to general thrift and estate goods, and makes the buy rules a setting you can tune.
@@ -31,7 +38,7 @@ Brings the plugin in line with the Thrifting project instructions (v0.4.1–v0.4
 
 - **Sell-through (STR)** in `references/price-and-fees.md`: STR = sold ÷ (sold + active), last ~90 days on eBay. Bands: 60%+ fast, 50–59% healthy, 30–49% slower, < 30% slow. Slow STR drops BUY to MAYBE unless net ≥ 2× the minimum; fast STR can lift a thin-comps MAYBE. New SELL-THROUGH line on the single-item card and `STR n%` on haul-board lines.
 - **Automatic STR lookup through Claude in Chrome** for BUY items (and MAYBEs STR could flip), up to 6 per board, in one tab that's closed afterward. Stops on any CAPTCHA, verify, or sign-in page and never solves them. Only eBay search and Seller Hub Research pages.
-- **Browser choice:** when several browsers are connected, ask once, list the user's named preferred browser first, and keep it for the conversation. If one browser gets an eBay check, offer to switch once.
+- **Browser choice:** when several browsers are connected, ask once, list the user's named preferred browser first, and keep it for the conversation. (0.5.1: no longer offers to switch after an eBay check.)
 - **Uncommon sizes:** note when 2XL+, petite, or tall makes up a bigger share of active than sold listings.
 - **Formula guard:** explicitly never sold ÷ active (reads ~10 points high).
 - **Buyer-paid shipping on every platform** (was seller-paid on eBay). eBay's fee now includes shipping (−0.147 × shipping); $1 packaging per item on all platforms; $10 estimate for bulky items. Worked examples updated.
