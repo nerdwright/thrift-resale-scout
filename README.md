@@ -28,7 +28,7 @@ Tally: 9 BUY · 3 MAYBE · est. resale $410 · est. net $290
 
 Reply "more on 12" for details, "13 is a 30" to answer, or "wrap up" for a trip summary.
 
-Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.5.1.
+Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.5.2.
 
 ## Try it
 
@@ -100,6 +100,7 @@ Fee math uses US fees as of November 2026: eBay 13.6% final value fee for most c
 
 - **Runs:** nothing of its own. The plugin is instructions only: one skill, seven reference files, and eleven category packs. No code, hooks, scripts, MCP servers, or connectors. If code execution is turned on in your Claude account, Claude may use it once to read a QR code on a garment tag in your photo.
 - **Fetches:** Claude uses its own built-in web search and web fetch, when they're turned on in your account, to read public marketplace and price pages.
+- **Browser (sell-through only):** if you've connected Claude in Chrome, Claude opens one tab in your browser and reads ebay.com search result counts (and Seller Hub Research, if your account has it) for up to 6 BUY items per board, one page at a time, then closes the tab. It stops for the rest of the board at any CAPTCHA, verification, or sign-in page; it never solves a check, signs in, tries another browser or tab, or clicks buy, bid, offer, watch, message, or account controls. It may wait and retry one search once after a slow or rate-limited page. Without a connected browser, nothing is opened and the card says "STR: not checked".
 - **Sends:** item details only (brand, model, style code, size, material) go into those searches and into the search links. Photos stay in your conversation and are never sent to another service by the plugin. Nerdwright receives nothing.
 - **Stores:** nothing. The plugin doesn't save finds, prices, or your buy rules or settings, and asks Claude not to save them to memory unless you ask. Conversation retention follows your Claude account settings.
 - **Links:** search links open public pages on ebay.com, poshmark.com, vinted.com, stockx.com, grailed.com, abebooks.com, and google.com (price-guide and hallmark searches). Thrifting Assistant isn't affiliated with or endorsed by any of them.

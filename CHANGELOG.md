@@ -1,11 +1,16 @@
 # Changelog
 
-## 0.5.1 — 2026-11-29
+## 0.5.2 — 2026-11-30
 
-Directory policy fix ("Instructions to bypass site defences" on 0.5.0).
+Directory policy fix ("Instructions to bypass site defences" on 0.5.0). Includes the unreleased 0.5.1 changes.
 
-- STR stop conditions: on a CAPTCHA, verify, or sign-in page, stop STR for the board. No longer offers to switch to another browser after an eBay check.
-- Removed wording that framed a signed-in browser as a way to avoid eBay's bot checks (skill reference and README).
+- Full-text audit of every file for wording that could read as getting around a site's checks.
+- Comps: no longer "uses" results from another eBay country site when ebay.com doesn't serve them; a retrieved result is only labeled with its site. A page that doesn't load or shows a check is not reached another way.
+- STR lookups load one page at a time in one tab; never parallel tabs.
+- README "What this plugin runs, fetches, sends, and stores" now describes the browser sell-through lookup and its stop rule.
+
+- STR stop conditions: on a CAPTCHA, verify, or sign-in page, stop STR for the rest of the board and report "STR: not checked".
+- README and skill describe the browser lookup by what it reads, not by its effect on eBay's checks.
 
 ## 0.5.0 — 2026-11-27
 
@@ -38,7 +43,7 @@ Brings the plugin in line with the Thrifting project instructions (v0.4.1–v0.4
 
 - **Sell-through (STR)** in `references/price-and-fees.md`: STR = sold ÷ (sold + active), last ~90 days on eBay. Bands: 60%+ fast, 50–59% healthy, 30–49% slower, < 30% slow. Slow STR drops BUY to MAYBE unless net ≥ 2× the minimum; fast STR can lift a thin-comps MAYBE. New SELL-THROUGH line on the single-item card and `STR n%` on haul-board lines.
 - **Automatic STR lookup through Claude in Chrome** for BUY items (and MAYBEs STR could flip), up to 6 per board, in one tab that's closed afterward. Stops on any CAPTCHA, verify, or sign-in page and never solves them. Only eBay search and Seller Hub Research pages.
-- **Browser choice:** when several browsers are connected, ask once, list the user's named preferred browser first, and keep it for the conversation. (0.5.1: no longer offers to switch after an eBay check.)
+- **Browser choice:** when several browsers are connected, ask once, list the user's named preferred browser first, and keep it for the conversation. (Changed in 0.5.2: see above.)
 - **Uncommon sizes:** note when 2XL+, petite, or tall makes up a bigger share of active than sold listings.
 - **Formula guard:** explicitly never sold ÷ active (reads ~10 points high).
 - **Buyer-paid shipping on every platform** (was seller-paid on eBay). eBay's fee now includes shipping (−0.147 × shipping); $1 packaging per item on all platforms; $10 estimate for bulky items. Worked examples updated.
