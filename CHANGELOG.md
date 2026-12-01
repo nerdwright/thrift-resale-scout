@@ -8,6 +8,7 @@ Directory policy fix ("Instructions to bypass site defences" on 0.5.0). Includes
 - Comps: no longer "uses" results from another eBay country site when ebay.com doesn't serve them; a retrieved result is only labeled with its site. A page that doesn't load or shows a check is not reached another way.
 - STR lookups load one page at a time in one tab; never parallel tabs.
 - README "What this plugin runs, fetches, sends, and stores" now describes the browser sell-through lookup and its stop rule.
+- Removed `instructions/thrifting-assistant-project.md` (the generated Claude Project paste, ~84 KB, a full copy of the skill) from the plugin. It's maintained outside the plugin repo now.
 
 - STR stop conditions: on a CAPTCHA, verify, or sign-in page, stop STR for the rest of the board and report "STR: not checked".
 - README and skill describe the browser lookup by what it reads, not by its effect on eBay's checks.
