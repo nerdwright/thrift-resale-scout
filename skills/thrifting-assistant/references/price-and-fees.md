@@ -20,13 +20,13 @@ With web search available, single-item questions always get at least a quick sea
 
 - Search the style code first (usually an exact match), then brand + model + size + condition.
 - Prefer **SOLD** evidence: eBay sold or completed listings, Poshmark sold listings.
-- **eBay sites:** prefer ebay.com. Sold results sometimes come back only through another eBay country site (for example ebay.de showing "US $14,85"). Those are often the same listings shown on another site. Use them, but say "via eBay.de" so the user isn't confused by the formatting.
+- **eBay sites:** search ebay.com. If a result your web search already returned is a listing on another eBay country site (for example ebay.de showing "US $14,85"), label it "via eBay.de" so the user isn't confused by the formatting. Don't go to another site because a page didn't load.
 - **Outliers:** a sold price under about 30% of the other comps' median is likely an auction, bundle, or damaged item. Drop it from the range or flag it as an outlier. Don't let it pull the range down.
 - If only active listings turn up, label the range **ASKING** and estimate sold at about 60–80% of asking.
 - Match comps on brand + model + size + condition. A size outlier or a flaw can halve the price; say so.
 - Say when comps are thin (fewer than about 3 close matches). Sell-through is a number, not an impression: use the Sell-through section below.
 - Sneakers: also check StockX or GOAT for a deadstock reference, then discount for used condition, box, and laces or insoles.
-- Marketplace pages may block automated reading. If a page doesn't load, say so and use search snippets plus the quick links. Never fill gaps from memory. A price you didn't retrieve is "est.", never "SOLD".
+- If a marketplace page doesn't load or shows a check, don't try to reach it another way. Say so, use only what your web search already returned, label the price "est.", and give the quick links. Never fill gaps from memory. A price you didn't retrieve is "est.", never "SOLD".
 
 ## Sell-through (STR)
 
@@ -47,13 +47,13 @@ STR shows how fast an item sells: the share of recent listings that actually sol
 
 **How to get the counts, in this order:**
 
-1. **The user's browser (preferred).** If Claude in Chrome tools (`mcp__claude-in-chrome__*`) are available in this conversation, possibly as deferred tools you load first, use them. A browser signed into eBay avoids eBay's bot checks.
+1. **The user's browser (preferred).** If Claude in Chrome tools (`mcp__claude-in-chrome__*`) are available in this conversation, possibly as deferred tools you load first, use them.
    - Load the tools in one ToolSearch call: `tabs_context_mcp`, `tabs_create_mcp`, `navigate`, `find`, `get_page_text`, `browser_batch`, `tabs_close_mcp`, `list_connected_browsers`, `select_browser`.
    - Call `tabs_context_mcp` (createIfEmpty true). If exactly one browser is connected, use it. If several are connected and the tool asks you to choose, ask once with every connected browser as an option; if the user's own instructions name a preferred browser or device ID, list that one first marked (Recommended). Use the chosen browser for the rest of the conversation without asking again. If none is connected, go to step 3.
-   - Open one new tab for the whole batch. For each item, in one `browser_batch`: navigate to the eBay sold URL, `find` "results count heading", navigate to the eBay active URL, `find` "results count heading". **One pair of searches per item, no more.** Don't run a second, broader search when counts are low; if sold is under 5, show the STR marked "thin" and leave the verdict alone.
+   - Open one new tab for the whole batch and load one page at a time in it; never open parallel tabs for lookups. For each item, in one `browser_batch`: navigate to the eBay sold URL, `find` "results count heading", navigate to the eBay active URL, `find` "results count heading". **One pair of searches per item, no more.** Don't run a second, broader search when counts are low; if sold is under 5, show the STR marked "thin" and leave the verdict alone.
    - Read the heading "N results for …". Parse "6,300+" as 6300 and mark the STR "~" (eBay rounds large counts). "0 results" or a "No exact matches found" notice means 0 for that side; if both are 0, STR is "n/a, no matches". If the heading is missing, the page may still be loading: wait a moment and read it once more.
    - Close the tab when done.
-   - **Stop conditions:** a CAPTCHA, a "verify yourself" page, a sign-in page, or two failed tool calls. Never solve a CAPTCHA or sign in. If another connected browser exists, say "this browser got an eBay check" and offer to switch once; a browser that isn't signed into eBay usually gets the check. Otherwise write "STR: browser blocked (eBay check)" or "STR: browser not connected" and continue with the verdict. Retry once per board at most.
+   - **Stop conditions:** a CAPTCHA, a "verify yourself" page, a sign-in page, or two failed tool calls. Stop STR lookups for the rest of this board: don't solve the check, sign in, or try another browser or tab. Write "STR: not checked (eBay check)" or "STR: browser not connected" and continue with the verdict. If the page was only slow or rate-limited, waiting and trying that one search once more is fine.
    - Only open ebay.com search and Seller Hub Research pages. Never click buy, bid, offer, watch, message, listing, or account controls. Put only item keywords in the URLs.
 2. **Terapeak (optional).** If the user says their account has Seller Hub on, you may open `https://www.ebay.com/sh/research?marketplace=EBAY-US&keywords=KEYWORDS&dayRange=90&tabName=SOLD` in the same tab and read its sell-through %, total sold, and average sold price. If it redirects to a Seller Hub signup or landing page, skip it and use step 1's counts. Label Terapeak figures "Terapeak".
 3. **No browser.** Write "STR: not checked (no browser)". Don't ask for screenshots in a haul. Accept counts if the user sends them anyway ("14: 42/30").

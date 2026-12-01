@@ -78,7 +78,7 @@ Long chats get slow and costly because every reply re-reads every photo, and the
 ```
 Thrifting Assistant carry-over · <date> · <bins or tagged> · rules: <profile> <changed keys, if any> · permit: <none|permit>
 Next item #<n> · next photo P<n>
-So far: <n> BUY · <n> MAYBE · est. resale $<n> · est. net $<n>
+Running total: <n> BUY · <n> MAYBE · est. resale $<n> · est. net $<n>
 Open checks: #<n> <question>; #<n> <question>
 ```
 
