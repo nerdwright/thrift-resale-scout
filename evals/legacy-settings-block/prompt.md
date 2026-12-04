@@ -1,7 +1,7 @@
 ---
 max_turns: 20
 allowed_tools: [Read, Skill, WebSearch, WebFetch]
-tags: [v05, settings]
+tags: [v06, settings, regression]
 ---
 
 My settings for this chat:
@@ -12,8 +12,6 @@ thrift_scout_settings:
     tiers:
       - { cogs_below: 20, multiple: 4, min_profit: 20 }
       - { cogs_below: null, multiple: 2, min_profit: 30 }
-  str:
-    bands: { fast: 70, healthy: 55, slower: 35 }
   costs:
     sales_tax_rate: 0.10
 ```
