@@ -4,7 +4,7 @@ The buy rules, sell-through thresholds, and cost assumptions are settings, not c
 
 ## Where settings come from
 
-Settings live in the shared `nerdwright_resale` block that every Nerdwright resale plugin reads. The lookup order (chat → project block → Claude's memory → legacy `thrift_scout_settings` → defaults), first-use setup, and changing settings later are in `shared-config.md`. This file covers what the rule keys mean.
+Settings live in the shared `nerdwright_resale` block that every Nerdwright resale plugin reads. The lookup order (chat → project block → legacy `thrift_scout_settings` → defaults), first-use setup, and changing settings later are in `shared-config.md`. This file covers what the rule keys mean.
 
 Only the keys the user sets change; everything else keeps its default. When a message only says "my rule is 4× and $20 net", apply it to **every** COGS tier and to the bins minimum net (one flat rule), and say so once. Read "$20 net" or "$20 profit" in a flat rule as the minimum profit (net − COGS) unless the user says "payout" or picks `legacy-0.4.5`; state the reading in PROFIT. "Small-item rule" means the lowest COGS tier.
 
@@ -77,7 +77,7 @@ The user may want to compare rule sets to find the right values. Support it with
 - **"What if <change>?"** Re-score the current item or board with the change, reusing the comps, nets, and STR already retrieved. Show only the items whose verdict changes: `#14 🟡 → 🟢 (2.5× clears; was under 3×)`. Then say whether the new rule stays for the conversation (default: no, unless the user says "use it").
 - **"Compare <A> vs <B>"** (two profiles or two rules): one line per item with both verdicts, then a one-line count: `A: 9 BUY · B: 12 BUY · 3 differ (#4, #9, #14)`.
 - **Wrap up** adds a "Rules used" line with the profile and changed keys.
-- Never re-run searches just to compare rules. Never save rules to memory unless the user asks.
+- Never re-run searches just to compare rules. Never save rules to Claude's memory.
 
 ## Precedence against project instructions
 

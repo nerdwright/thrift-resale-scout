@@ -59,11 +59,10 @@ Thrifting Assistant, Listing Assistant, and Sourcing Scout share one settings bl
 
 Claude looks for your settings in this order:
 1. What you say in chat ("my rule is 4× and $20 net", "use legacy-0.4.5 rules").
-2. A `nerdwright_resale` block in your Claude Project instructions.
-3. Claude's memory, if you've turned it on and saved settings there.
-4. Built-in defaults.
+2. A `nerdwright_resale` block in your Claude Project instructions (or pasted at the start of a chat).
+3. Built-in defaults.
 
-The first time it runs on defaults, Claude offers four quick setup questions. Then it either saves your answers to memory or gives you a block to paste into your project. It does neither unless you say yes.
+The first time it runs on defaults, Claude offers four quick setup questions and then gives you a ready block to paste into your project instructions. The plugin doesn't use Claude's memory: your settings live only where you put them.
 
 ```yaml
 nerdwright_resale:
@@ -114,7 +113,7 @@ Fee math uses US fees as of November 2026: eBay 13.6% final value fee for most c
 - **Fetches:** Claude uses its own built-in web search and web fetch, when they're turned on in your account, to read public marketplace and price pages.
 - **Browser (sell-through only):** if you've connected Claude in Chrome, Claude opens one tab in your browser and reads ebay.com search result counts (and Seller Hub Research, if your account has it) for up to 6 BUY items per board, one page at a time, then closes the tab. It stops for the rest of the board at any CAPTCHA, verification, or sign-in page; it never solves a check, signs in, tries another browser or tab, or clicks buy, bid, offer, watch, message, or account controls. It may wait and retry one search once after a slow or rate-limited page. Without a connected browser, nothing is opened and the card says "STR: not checked".
 - **Sends:** item details only (brand, model, style code, size, material) go into those searches and into the search links. Photos stay in your conversation and are never sent to another service by the plugin. Nerdwright receives nothing.
-- **Stores:** nothing on its own. If you say yes to the setup offer, Claude saves your settings to Claude's memory (if you've turned memory on). It doesn't save finds or prices to memory unless you ask. Conversation retention follows your Claude account settings.
+- **Stores:** nothing. It doesn't read or write Claude's memory; your settings live in the block you paste into your project instructions. Conversation retention follows your Claude account settings.
 - **Links:** search links open public pages on ebay.com, poshmark.com, vinted.com, stockx.com, grailed.com, abebooks.com, and google.com (price-guide and hallmark searches). Thrifting Assistant isn't affiliated with or endorsed by any of them.
 
 ## Limits

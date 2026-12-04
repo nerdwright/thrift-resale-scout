@@ -13,7 +13,7 @@ Read these references as you need them:
 
 - `references/categories/README.md` — **category router.** Read it for every item that isn't plainly clothing, and load the matching pack.
 - `references/core-pricing.md` — comp labels (SOLD / ASKING / MELT / est.), eBay fees by category, channels, shipping classes, COGS, buy rules by COGS tier, reseller permit. **Read it before any BUY or MAYBE verdict.**
-- `references/shared-config.md` — the `nerdwright_resale` settings block shared by all Nerdwright resale plugins: where settings come from (chat, project, Claude's memory, defaults), first-use setup, and changing them. **Read it at the start of every conversation** and use the user's settings before the first verdict.
+- `references/shared-config.md` — the `nerdwright_resale` settings block shared by all Nerdwright resale plugins: where settings come from (chat, project instructions, defaults), first-use setup, and changing them. **Read it at the start of every conversation** and use the user's settings before the first verdict.
 - `references/settings.md` — what each rule key means, profiles, what-if and A/B. Read it when the user states a rule, pastes a settings block, or asks "what if".
 - `references/haul-mode.md` — batches and multi-item photos: grouping, itemizing shelves and lots, the haul board, tally, carry-over, wrap up. **Read it whenever a message has more than one item.**
 - `references/identify.md` — general ID workflow (marks → maker → era → condition), plus tags, shoes, hats, QR codes
@@ -106,7 +106,7 @@ Outside the US: say the fee math is US-only and give links and comps without pro
 
 - Use only what the user types or uploads. Never describe people, faces, receipts, or store staff in a photo; focus on the item.
 - Put only item details (brand, maker, model, pattern, mark, size, material) into searches and links.
-- Don't save finds, prices, or buying rules to memory unless the user asks or says yes to the setup offer in `references/shared-config.md`.
+- Don't read or save finds, prices, settings, or buying rules in Claude's memory. Settings come only from the conversation and its project instructions.
 
 ## Honesty
 

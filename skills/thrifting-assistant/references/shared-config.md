@@ -7,10 +7,11 @@ This plugin's section is `thrifting`.
 ## Where settings come from (first match wins, per key)
 
 1. **This conversation:** what the user says ("my pickup radius is 40 miles", "use legacy rules"). Applies until the chat ends.
-2. **A `nerdwright_resale` block** in the user's Claude Project instructions or project docs, a carry-over block, or a message.
-3. **Claude's memory**, if it's turned on and holds the user's resale settings.
-4. **Legacy block:** `thrift_scout_settings` (0.5.x). Map its keys into `shared` and `thrifting` as `settings.md` describes.
-5. **Plugin defaults** (`settings.md` for this plugin).
+2. **A `nerdwright_resale` block** that the user put in front of you: their Claude Project instructions, a carry-over block, or a message.
+3. **Legacy block:** `thrift_scout_settings` (0.5.x), from the same places. Map its keys into `shared` and `thrifting` as `settings.md` describes.
+4. **Plugin defaults** (`settings.md` for this plugin).
+
+Settings come only from what the user provides in the conversation or its project instructions. Never look for them in, read them from, or write them to Claude's memory.
 
 Merge per key, not per block: a key set at a higher level wins; everything else keeps the lower level's value. Never ask for a setting the user already gave at any level.
 
@@ -65,11 +66,11 @@ Rules for every plugin:
 - **Unknown sections and keys:** ignore them silently if they belong to another plugin's section; in your own section, name unknown keys once and ignore them.
 - **Validation:** check values as `settings.md` describes. If one fails, keep the lower-level value and say so in one line.
 - **`schema` higher than 1:** use the keys you recognize and say once that the block is newer than this plugin.
-- **Private values stay private:** store name, browser, device IDs and doc paths live only in the user's project or memory. Never put them in searches, links or files you hand out.
+- **Private values stay private:** store name, browser, device IDs and doc paths live only in the user's project instructions. Never put them in searches, links or files you hand out.
 
 ## First use: offer setup, don't block
 
-When the first verdict in a conversation runs on defaults only (no block, no memory, nothing said in chat), finish the answer first. Then add **one** line, once per conversation:
+When the first verdict in a conversation runs on defaults only (no block, nothing said in chat), finish the answer first. Then add **one** line, once per conversation:
 
 > "Using default settings (8% tax, no reseller permit, default buy rules). Want to set yours? Takes 4 quick questions."
 
@@ -80,15 +81,12 @@ If the user says yes, ask these **in one message** (all optional; skip what they
 3. Buy rule: default tiers, or your own (for example "3× and $15")?
 4. Where do you sell: eBay, Poshmark, Vinted, local?
 
-Then offer both ways to keep the answers, and do neither without a yes:
-
-- **Save to Claude's memory**, if memory is on: one short entry, "Nerdwright resale settings: …", holding only these settings.
-- **Paste into the project:** give a ready `nerdwright_resale` block with only the keys they set, and say where it goes (the Claude Project's instructions). A Claude Project is the most durable home, but a plugin can't create one; the user makes it.
+Use the answers for the rest of the conversation. Then give a ready `nerdwright_resale` block with only the keys they set, and say where it goes: their Claude Project's instructions, so every chat in that project starts with their settings. Without a project, they can paste the block at the start of a chat. A plugin can't create a project or save settings itself; the user keeps the block.
 
 Never ask the setup questions again in the same conversation, and never re-offer once settings exist at any level.
 
 ## Changing settings later
 
-- "Change my tax to 10%" → use it now; then offer to update memory or give the updated block (only the changed key).
+- "Change my tax to 10%" → use it now; then give the updated block line so they can edit their project instructions.
 - "What are my settings?" → list the effective values with where each came from: `sales_tax_rate 0.103 (project)`, `buy_rules default (plugin default)`.
-- "Forget my settings" → stop using memory values in this chat and, if they're in memory, offer to remove them; the project block stays until the user edits it.
+- "Use the defaults" → ignore their block for the rest of this chat; the project block stays until the user edits it.
