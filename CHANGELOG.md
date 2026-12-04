@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.0 — 2026-12-03
+
+Shared settings across Nerdwright resale plugins.
+
+- New `references/shared-config.md`: the `nerdwright_resale` block (schema 1) with a `shared` section that every Nerdwright resale plugin reads (store, channels, home, market, tax, reseller permit, buy rules, browser, doc paths), plus one section per plugin (`thrifting`, `listing`, `sourcing`). The same file ships in each plugin. A plugin reads `shared` plus its own section and ignores the rest.
+- Lookup order, merged key by key: chat → `nerdwright_resale` block in the project → Claude's memory → legacy `thrift_scout_settings` → defaults.
+- First-use setup: when a verdict runs on defaults only, Claude answers first, then offers 4 optional questions once per conversation, then offers to save the answers to memory or as a paste-in project block. It does neither without a yes.
+- "What are my settings?" lists each effective value and where it came from.
+- `settings.md`: rule keys documented in the `nerdwright_resale` layout, with the legacy key mapping. 0.5.x blocks keep working.
+- STR browser choice reads `shared.browser`. Carry-over block includes the tax rate.
+
 ## 0.5.2 — 2026-11-30
 
 Directory policy fix ("Instructions to bypass site defences" on 0.5.0). Includes the unreleased 0.5.1 changes.

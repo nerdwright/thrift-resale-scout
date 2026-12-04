@@ -28,7 +28,7 @@ Tally: 9 BUY · 3 MAYBE · est. resale $410 · est. net $290
 
 Reply "more on 12" for details, "13 is a 30" to answer, or "wrap up" for a trip summary.
 
-Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.5.2.
+Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.6.0.
 
 ## Try it
 
@@ -53,26 +53,38 @@ Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [n
 - Slow sellers (sell-through under 30%) need double the profit.
 - Have a reseller permit? Say so, and tax drops out of COGS.
 
-## Tune the rules
+## Your settings (shared across Nerdwright resale plugins)
 
-Every threshold is a setting. Say your rule in chat ("my rule is 4× and $20 net"), switch profiles ("use legacy-0.4.5 rules"), or paste a block into your Claude Project instructions:
+Thrifting Assistant, Listing Assistant, and Sourcing Scout share one settings block, `nerdwright_resale`. Each plugin reads the `shared` part plus its own section, so you set your tax rate or buy rules once.
+
+Claude looks for your settings in this order:
+1. What you say in chat ("my rule is 4× and $20 net", "use legacy-0.4.5 rules").
+2. A `nerdwright_resale` block in your Claude Project instructions.
+3. Claude's memory, if you've turned it on and saved settings there.
+4. Built-in defaults.
+
+The first time it runs on defaults, Claude offers four quick setup questions. Then it either saves your answers to memory or gives you a block to paste into your project. It does neither unless you say yes.
 
 ```yaml
-thrift_scout_settings:
-  profile: my-test
-  buy_rules:
-    tiers:
-      - { cogs_below: 20,   multiple: 3,   min_profit: 15 }
-      - { cogs_below: 100,  multiple: 2,   min_profit: 25 }
-      - { cogs_below: null, multiple: 1.75, min_profit: 100 }
-  str:
-    bands: { fast: 60, healthy: 50, slower: 30 }
-  costs:
-    sales_tax_rate: 0.08
-    reseller_permit: none
+nerdwright_resale:
+  schema: 1
+  shared:
+    costs:
+      sales_tax_rate: 0.08
+      reseller_permit: none
+    buy_rules:
+      profile: my-test
+      tiers:
+        - { cogs_below: 20,   multiple: 3,    min_profit: 15 }
+        - { cogs_below: 100,  multiple: 2,    min_profit: 25 }
+        - { cogs_below: null, multiple: 1.75, min_profit: 100 }
+  thrifting:
+    pricing_mode: ask
+    str:
+      bands: { fast: 60, healthy: 50, slower: 30 }
 ```
 
-Ask "what if my rule were 2.5× and $12?" or "compare default vs legacy-0.4.5" and Claude re-scores the board without new searches, listing only the items whose verdict changes. Every PROFIT line names the rule it used. Full schema: `skills/thrifting-assistant/references/settings.md`.
+Ask "what if my rule were 2.5× and $12?" or "compare default vs legacy-0.4.5", and Claude re-scores the board without new searches. It lists only the items whose verdict changes. Every PROFIT line names the rule it used. Ask "what are my settings?" to see each value and where it came from. A 0.5.x `thrift_scout_settings` block still works. The full schema is in `skills/thrifting-assistant/references/shared-config.md`, and what the rule keys mean is in `references/settings.md`.
 
 ## Fakes and reproductions
 
@@ -98,11 +110,11 @@ Fee math uses US fees as of November 2026: eBay 13.6% final value fee for most c
 
 ## What this plugin runs, fetches, sends, and stores
 
-- **Runs:** nothing of its own. The plugin is instructions only: one skill, seven reference files, and eleven category packs. No code, hooks, scripts, MCP servers, or connectors. If code execution is turned on in your Claude account, Claude may use it once to read a QR code on a garment tag in your photo.
+- **Runs:** nothing of its own. The plugin is instructions only: one skill, eight reference files, and eleven category packs. No code, hooks, scripts, MCP servers, or connectors. If code execution is turned on in your Claude account, Claude may use it once to read a QR code on a garment tag in your photo.
 - **Fetches:** Claude uses its own built-in web search and web fetch, when they're turned on in your account, to read public marketplace and price pages.
 - **Browser (sell-through only):** if you've connected Claude in Chrome, Claude opens one tab in your browser and reads ebay.com search result counts (and Seller Hub Research, if your account has it) for up to 6 BUY items per board, one page at a time, then closes the tab. It stops for the rest of the board at any CAPTCHA, verification, or sign-in page; it never solves a check, signs in, tries another browser or tab, or clicks buy, bid, offer, watch, message, or account controls. It may wait and retry one search once after a slow or rate-limited page. Without a connected browser, nothing is opened and the card says "STR: not checked".
 - **Sends:** item details only (brand, model, style code, size, material) go into those searches and into the search links. Photos stay in your conversation and are never sent to another service by the plugin. Nerdwright receives nothing.
-- **Stores:** nothing. The plugin doesn't save finds, prices, or your buy rules or settings, and asks Claude not to save them to memory unless you ask. Conversation retention follows your Claude account settings.
+- **Stores:** nothing on its own. If you say yes to the setup offer, Claude saves your settings to Claude's memory (if you've turned memory on). It doesn't save finds or prices to memory unless you ask. Conversation retention follows your Claude account settings.
 - **Links:** search links open public pages on ebay.com, poshmark.com, vinted.com, stockx.com, grailed.com, abebooks.com, and google.com (price-guide and hallmark searches). Thrifting Assistant isn't affiliated with or endorsed by any of them.
 
 ## Limits
@@ -122,7 +134,7 @@ Fee math uses US fees as of November 2026: eBay 13.6% final value fee for most c
 
 ## Evals
 
-`evals/` holds twenty test cases. They need web search and web fetch allowed. See the [Claude Code plugin docs](https://code.claude.com/docs/en/plugins) for how to run plugin evals.
+`evals/` holds twenty-three test cases. They need web search and web fetch allowed. See the [Claude Code plugin docs](https://code.claude.com/docs/en/plugins) for how to run plugin evals.
 
 ## Support
 
