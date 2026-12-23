@@ -63,6 +63,7 @@ Ask only if the answer could change the verdict.
 | Condition unclear on a likely BUY | The worst-wear area: outsole, armpits, collar, cuffs, or zipper |
 | Metal | Weight (grams or ozt) and the hallmark close-up |
 | Electronics, cameras, clocks | Does it power on or run? |
+| Connected devices (app or account setup) | The lock check for that brand in `categories/connected-devices.md`: scan the QR in the brand app, or power on and read the setup screen |
 | Art | Signature close-up and the back of the frame |
 | Ceramics, glass | Base or mark, and a close-up of any chip |
 

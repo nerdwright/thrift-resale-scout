@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.5.1 — 2026-12-22
+
+From a field mistake: a Blink camera was called a BUY on the advice that a reset clears the previous owner. It doesn't; the camera stayed registered to someone else's account.
+
+- **New add-on pack `references/categories/connected-devices.md`:** account-lock tiers by brand, each checked against the maker's own help pages on 2026-12-22, with the source named. 🔴 hard lock (Apple Activation Lock devices, AirPods/AirTag Find My, Blink, Wyze Cam Outdoor v1/v2, SimpliSafe, Tile, Samsung SmartTag, enterprise-enrolled Chromebooks, eufy, Tuya-based cameras, Arlo) · 🟡 transferable (Ring takeover with up to 15-day wait, Nest-app cameras up to 60 days, Android FRP, Samsung Reactivation Lock) · 🟢 reset clears (Google Nest speakers, displays, Chromecast, thermostat; Amazon Echo, Kindle, Fire; Sonos; Meta Quest; HomePod and Apple TV; consoles, with ban caveat; Fitbit, Garmin) · ⚪ unknown (iRobot, SmartThings appliances, company Windows laptops).
+- **Rule:** every connected device names its lock tier in WATCH-OUTS (`LOCK: …`) and on the haul board (`· LOCK hard`). Hard or unknown and not proven unlocked in the store → priced at locked / for-parts comps; BUY only if that clears the buy rule. Never say a reset removes a previous owner's account unless the pack says so for the brand.
+- **In-store checks:** scan the QR sticker in the brand app's Add device flow (Blink shows "already registered" at this step), read the setup screen on phones, tablets, and Chromebooks.
+- Router, electronics pack, identify and core-pricing question tables, haul board, and SKILL.md working rules point to the new pack.
+- **Evals:** `account-lock-camera` (Blink, must not promise a reset fixes it) and `account-lock-reset-ok` (Nest Mini, must not over-block).
+- Project instructions regenerated for 0.5.1.
+
 ## 0.5.0 — 2026-11-27
 
 Broadens the scope from wearables to general thrift and estate goods, and makes the buy rules a setting you can tune.

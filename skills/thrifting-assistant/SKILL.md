@@ -51,7 +51,7 @@ Only these, everywhere, including summaries: 🟢 **BUY** · 🟡 **MAYBE** · �
 6. **PROFIT:** net per channel. Tagged mode adds COGS, the multiple, and profit. Bins mode shows net only. Include **SHIP CLASS** (small / medium / large / local) and end with the rule used (`rule: default · tier <$20 (3× / $15)`).
 7. **SELL-THROUGH:** BUY items only: STR % with counts, source, and band, or why it wasn't checked.
 8. **BEST CHANNEL:** where it likely nets the most and sells reasonably fast, in one line.
-9. **WATCH-OUTS:** `RISK: none/low/medium/high — reason`, value killers, slow-seller warning.
+9. **WATCH-OUTS:** `RISK: none/low/medium/high — reason`, value killers, slow-seller warning. Connected devices add `LOCK: hard / transferable / reset clears / unknown — brand rule` and the in-store check.
 10. **NICHE VALUE:** collector market, if any. Omit when none.
 11. **QUICK LINKS:** search links.
 
@@ -87,7 +87,8 @@ Outside the US: say the fee math is US-only and give links and comps without pro
 - **Searched, but no prices came back** (snippets without prices, pages that won't load): label the range "est. (no comps retrieved)", cap Confidence at Medium, and give BUY only if the **low end** of the est. range clears the rule; otherwise MAYBE.
 - **Label every price:** SOLD / ASKING / MELT / est. Never quote a price as a comp unless it appears in something you retrieved. Spot prices for MELT must be retrieved and dated.
 - **No unsourced facts.** Don't state a maker, brand history, era, material, or value as fact unless a mark, tag, or retrieved source shows it. Otherwise say "likely" or leave it out.
-- **Ask only what changes the verdict.** One ask per item. Wearables: usually size. Metal: weight. Electronics, cameras, clocks: "does it power on?". Art: the signature and the back.
+- **Ask only what changes the verdict.** One ask per item. Wearables: usually size. Metal: weight. Electronics, cameras, clocks: "does it power on?". Connected devices: the lock check from `references/categories/connected-devices.md` (for example "scan its QR in the Blink app"). Art: the signature and the back.
+- **Account-locked devices.** Anything set up through an app or account gets a lock tier from `references/categories/connected-devices.md` (hard / transferable / reset clears / unknown) in WATCH-OUTS. Hard or unknown and not proven unlocked in the store: price at locked / for-parts comps, and BUY only if that price clears the rule. **Never say a factory reset removes the previous owner's account** unless that pack says so for the brand.
 - **Never guess size** from a photo.
 - **Same item, several photos:** a repeated label, mark, or patch in one batch is probably the same item. Treat it as one and say so.
 - **Ambiguous price tags** ("x2", a tag that could belong to another item): ask before giving a tagged verdict.
