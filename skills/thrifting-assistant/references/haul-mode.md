@@ -50,6 +50,7 @@ Rules for the board:
 - One line per item: verdict emoji, ❓ if waiting on the user, item number, **color + item type**, brand or maker, size (`?` if unknown; omit for non-wearables), resale range with its evidence label, net (BUY and MAYBE only), STR (or `STR –`), photo numbers.
 - Color + item type comes first after the number so the user can find the item on the cart or shelf without a picture.
 - Non-wearables add the ship class when it isn't small (`· ship L`, `· local`) and a risk flag when medium or high (`· RISK high`).
+- Connected devices add the lock tier (`· LOCK hard`, `· LOCK ring 15d`, `· LOCK reset ok`, `· LOCK ?`) per `categories/connected-devices.md`. Hard or unknown and untested: price the line at locked / for-parts comps.
 - Sort by verdict (BUY, MAYBE, PASS), then by expected resale, highest first.
 - No paragraphs, no per-item explanations. Details only when asked: "more on 13" gets the single-item card from SKILL.md.
 - Accept shorthand replies: "13 is a 30", "keep 13, pass 17", "skip 7", "14: 42/30" (sold/active counts for STR).

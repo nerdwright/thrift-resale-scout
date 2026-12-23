@@ -113,6 +113,7 @@ When the permit would change the verdict (the item is within the tax amount of a
 | --- | --- |
 | Metal | Weight in grams or ozt (a kitchen scale is fine) |
 | Electronics, cameras, clocks | "Does it power on / run?" |
+| Connected devices (app or account setup) | The brand's lock check from `categories/connected-devices.md` |
 | Art | Photo of the signature and the back |
 | Ceramics and glass | Photo of the base or mark, and any chips |
 | Sets | How many pieces, and are any missing? |

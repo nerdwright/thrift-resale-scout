@@ -13,6 +13,7 @@ You're at the bins, a thrift shelf, or an estate-sale table with a cart filling 
 - **Resale range** from live searches, labeled SOLD, ASKING, MELT (for metals), or est.
 - **Net profit** on eBay, Poshmark, Vinted, or local, with a shipping class and the buy rule used
 - Fake and repro risk flag, value-killing flaws, collector value, and search links
+- **Account-lock check** for smart devices (phones, cameras, earbuds, trackers, speakers): whether a previous owner's account can be cleared, by brand, with a quick in-store test
 
 **A batch** gets a numbered haul board:
 
@@ -28,7 +29,7 @@ Tally: 9 BUY · 3 MAYBE · est. resale $410 · est. net $290
 
 Reply "more on 12" for details, "13 is a 30" to answer, or "wrap up" for a trip summary.
 
-Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.5.0.
+Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.5.1.
 
 ## Try it
 

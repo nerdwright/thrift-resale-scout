@@ -9,6 +9,7 @@ Cameras and lenses, audio, game consoles and games, radios, small electronics, m
 - Consoles: model numbers on the base; games by title and region.
 - Clocks: dial maker, movement maker stamped on the back plate, key-wind vs. electric vs. quartz, chime type.
 - **Ask: "Does it power on / run?"** It usually changes the verdict more than anything else.
+- **Set up through an app or account?** (smart cameras, doorbells, phones, tablets, earbuds, trackers, smart speakers, robot vacuums, consoles) Also load `connected-devices.md` and name the lock tier. "Powers on" is not enough: a device locked to the previous owner's account is worth parts value even if it works.
 
 ## Fakes & repros
 - Mostly low risk. Watch for counterfeit chargers and batteries, refurbished items sold as new, and fake premium headphones and earbuds (RISK high at thrift prices).
@@ -21,6 +22,7 @@ Cameras and lenses, audio, game consoles and games, radios, small electronics, m
 ## Value killers
 - **Untested = "untested, est. at for-parts value"** unless the user tests it. Lens haze, fungus, or scratches; corroded battery compartments; missing remote or power supply; cracked cases; non-running clocks (servicing often costs more than the clock).
 - Obsolete mass-market electronics (DVD players, basic printers, old tablets) rarely clear the minimum.
+- **Locked to the previous owner's account** (see `connected-devices.md`): a factory reset does not fix a hard lock. Price at locked / for-parts comps unless it's proven unlocked.
 
 ## Comps
 - Exact model + condition ("working" / "untested" / "for parts"). Show both ranges when untested: `$60–80 SOLD (working) · $20–30 SOLD (for parts)`.
