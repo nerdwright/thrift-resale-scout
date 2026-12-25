@@ -1,5 +1,45 @@
 # Changelog
 
+## 0.7.0 — 2026-12-25
+
+**Opportunity scan:** find the things the user didn't notice. From two days of field trials with wide shelf photos and short videos.
+
+- New `references/opportunity-scan.md`. Decides focus vs. scan from the photo; looks at enlarged tiles twice (name everything, then hunt for hidden, sideways, boxed, and misplaced items); uses the category packs' Value drivers as the watch list.
+- **The photo always comes back marked up:** green = go check, orange = pull it out, I can't see enough, red = I looked, pass.
+- **One deciding check per lead**, with what each answer means, and a price ceiling when the tag can't be read.
+- **Also spotted:** a focus photo gets its answer first, then up to 3 finds from the background.
+- **Video:** the sharpest frame from each part of a slow pan.
+- Honesty rules from field misses: shape isn't identity, tags can belong to the neighbor, never claim to see behind something.
+- Tracks whether it pays: leads, checked, bought; `found_by` for trip logs.
+- New `scan` settings. Shelf photos no longer use the haul board; piles, carts, and box lots still do.
+- Evals: `shelf-scan`, `focus-with-background`, `scan-partial-item`; `holiday-shelf` accepts the new layout.
+- Also in this release: shared settings (0.6.0) and the site-wording fixes (0.5.2) below. They were written earlier and first shipped here, together with this version.
+- The generated project paste is gone from the repo; the plugin is the only copy of the rules.
+
+## 0.6.0 — written 2026-12-03, released 2026-12-25
+
+Shared settings across Nerdwright resale plugins.
+
+- New `references/shared-config.md`: the `nerdwright_resale` block (schema 1) with a `shared` section that every Nerdwright resale plugin reads (store, channels, home, market, tax, reseller permit, buy rules, browser, doc paths), plus one section per plugin (`thrifting`, `listing`, `sourcing`). The same file ships in each plugin. A plugin reads `shared` plus its own section and ignores the rest.
+- Lookup order, merged key by key: chat → `nerdwright_resale` block in the project instructions → legacy `thrift_scout_settings` → defaults. The plugin never reads or writes Claude's memory (directory policy §1G).
+- First-use setup: when a verdict runs on defaults only, Claude answers first, then offers 4 optional questions once per conversation, then gives a paste-in project block.
+- "What are my settings?" lists each effective value and where it came from.
+- `settings.md`: rule keys documented in the `nerdwright_resale` layout, with the legacy key mapping. 0.5.x blocks keep working.
+- STR browser choice reads `shared.browser`. Carry-over block includes the tax rate.
+
+## 0.5.2 — written 2026-11-30, released 2026-12-25
+
+Directory policy fix ("Instructions to bypass site defences" on 0.5.0). 
+
+- Full-text audit of every file for wording that could read as getting around a site's checks.
+- Comps: no longer "uses" results from another eBay country site when ebay.com doesn't serve them; a retrieved result is only labeled with its site. A page that doesn't load or shows a check is not reached another way.
+- STR lookups load one page at a time in one tab; never parallel tabs.
+- README "What this plugin runs, fetches, sends, and stores" now describes the browser sell-through lookup and its stop rule.
+- Removed `instructions/thrifting-assistant-project.md` (the generated Claude Project paste, ~84 KB, a full copy of the skill) from the plugin. It's maintained outside the plugin repo now.
+
+- STR stop conditions: on a CAPTCHA, verify, or sign-in page, stop STR for the rest of the board and report "STR: not checked".
+- README and skill describe the browser lookup by what it reads, not by its effect on eBay's checks.
+
 ## 0.5.1 — 2026-12-22
 
 From a field mistake: a Blink camera was called a BUY on the advice that a reset clears the previous owner. It doesn't; the camera stayed registered to someone else's account.
@@ -9,7 +49,6 @@ From a field mistake: a Blink camera was called a BUY on the advice that a reset
 - **In-store checks:** scan the QR sticker in the brand app's Add device flow (Blink shows "already registered" at this step), read the setup screen on phones, tablets, and Chromebooks.
 - Router, electronics pack, identify and core-pricing question tables, haul board, and SKILL.md working rules point to the new pack.
 - **Evals:** `account-lock-camera` (Blink, must not promise a reset fixes it) and `account-lock-reset-ok` (Nest Mini, must not over-block).
-- Project instructions regenerated for 0.5.1.
 
 ## 0.5.0 — 2026-11-27
 
@@ -42,7 +81,7 @@ Brings the plugin in line with the Thrifting project instructions (v0.4.1–v0.4
 
 - **Sell-through (STR)** in `references/price-and-fees.md`: STR = sold ÷ (sold + active), last ~90 days on eBay. Bands: 60%+ fast, 50–59% healthy, 30–49% slower, < 30% slow. Slow STR drops BUY to MAYBE unless net ≥ 2× the minimum; fast STR can lift a thin-comps MAYBE. New SELL-THROUGH line on the single-item card and `STR n%` on haul-board lines.
 - **Automatic STR lookup through Claude in Chrome** for BUY items (and MAYBEs STR could flip), up to 6 per board, in one tab that's closed afterward. Stops on any CAPTCHA, verify, or sign-in page and never solves them. Only eBay search and Seller Hub Research pages.
-- **Browser choice:** when several browsers are connected, ask once, list the user's named preferred browser first, and keep it for the conversation. If one browser gets an eBay check, offer to switch once.
+- **Browser choice:** when several browsers are connected, ask once, list the user's named preferred browser first, and keep it for the conversation. (Changed in 0.5.2: see above.)
 - **Uncommon sizes:** note when 2XL+, petite, or tall makes up a bigger share of active than sold listings.
 - **Formula guard:** explicitly never sold ÷ active (reads ~10 points high).
 - **Buyer-paid shipping on every platform** (was seller-paid on eBay). eBay's fee now includes shipping (−0.147 × shipping); $1 packaging per item on all platforms; $10 estimate for bulky items. Worked examples updated.

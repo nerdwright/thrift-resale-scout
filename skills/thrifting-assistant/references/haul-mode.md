@@ -11,7 +11,9 @@ Use this whenever a message has photos or descriptions of more than one item. Th
 - Repeated label or patch in one batch: treat it as the same item (reversible, or front and back) unless the photos clearly show two garments. Say "one item, reversible" when that's the call.
 - Non-wearables: an object photo followed by a close-up of a mark, base, signature, or model plate belongs to that object.
 
-## Mixed-goods photos: shelves, box lots, estate tables
+## Mixed-goods photos: box lots and piles
+
+**Store shelves, walls, tables, and cases use `opportunity-scan.md` instead** (its own reply layout and marked-up photos). This section is for goods the user has gathered, or a lot sold together.
 
 One photo can hold many items. Itemize it before any verdict.
 
@@ -77,10 +79,11 @@ Long chats get slow and costly because every reply re-reads every photo, and the
 "Tip: start a new chat to keep things fast. Paste this in first:"
 
 ```
-Thrifting Assistant carry-over · <date> · <bins or tagged> · rules: <profile> <changed keys, if any> · permit: <none|permit>
+Thrifting Assistant carry-over · <date> · <bins or tagged> · rules: <profile> <changed keys, if any> · tax: <rate> · permit: <none|permit>
 Next item #<n> · next photo P<n>
-So far: <n> BUY · <n> MAYBE · est. resale $<n> · est. net $<n>
+Running total: <n> BUY · <n> MAYBE · est. resale $<n> · est. net $<n>
 Open checks: #<n> <question>; #<n> <question>
+Scan: send marked photos for every shelf · scan finds: <n> leads · <n> checked · <n> bought
 ```
 
 When a conversation starts with a carry-over block, adopt its settings, continue its numbering, and keep its open checks.
@@ -91,5 +94,5 @@ When the user says "wrap up", "trip summary", "summary", or "what did we buy":
 
 - Scope: items from this conversation on today's date only, unless the user asks for more. Say the scope in the first line.
 - One deliverable. Don't make a second version unless asked.
-- Content: BUY items first, then MAYBE, each with number, name, color, size, resale range and evidence label, STR if known, where to list, ship class, and the "check" note (flaw to inspect, open question, or risk flag). Then the open checks, then the totals, then a "Rules used" line (profile and any changed settings).
+- Content: BUY items first, then MAYBE, each with number, name, color, size, resale range and evidence label, STR if known, where to list, ship class, and the "check" note (flaw to inspect, open question, or risk flag). Then the open checks, then the totals, then a "Rules used" line (profile and any changed settings), then the scan line (`opportunity-scan.md` §11) if any shelves were scanned.
 - Photos: if you can create a file or page that includes the user's uploaded photos, show each item's best item photo (not the label or mark photo) beside its entry. Otherwise give a Markdown list and say photos weren't available here.

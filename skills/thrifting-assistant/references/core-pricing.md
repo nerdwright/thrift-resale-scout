@@ -19,7 +19,7 @@ Comp hygiene (all categories):
 - Match comps on maker + model or pattern + size + condition. Say when comps are thin (fewer than ~3 close matches).
 - Drop or flag any sold price under ~30% of the others' median (auction, bundle, damage).
 - **Per unit vs per set is explicit.** A range is per piece unless it says "set of N". A set sold as one listing is quantity 1.
-- Prefer ebay.com sold. Say "via eBay.<cc>" when sold results only came through another eBay site.
+- Prefer ebay.com sold. Label a retrieved result from another eBay country site "via eBay.<cc>".
 - A price you didn't retrieve is "est.", never SOLD. Never fill gaps from memory.
 
 Purity factors for MELT: sterling .925, coin silver ~.900 (verify the mark), 800 silver .800, 14K .585, 18K .750, 10K .417. Silverplate, EPNS, "Sheffield" without sterling marks, and gold-filled/GF/RGP have **no** melt value worth pricing. Weighted sterling (candlesticks, some hollowware handles) is mostly filler: melt only the stated or reasonable net silver, and say so.

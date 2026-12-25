@@ -21,6 +21,7 @@ Rules:
 
 - **Connected devices always get two packs:** their own (usually `electronics-cameras-clocks.md`) plus `connected-devices.md` for the account-lock tier. Never give BUY on one without naming its lock tier.
 
+- **Scanning a shelf:** load the packs for what's on it and use their Value drivers as the watch list (`../opportunity-scan.md`).
 - One item, one pack. If two fit (a sterling-mounted glass vase), use the pack for the part that carries the value and mention the other.
 - No pack fits: use the general workflow in `../identify.md`, Confidence Low, and say "no category pack".
 - Packs give cues, not facts. Never state a maker, date, or value from a pack alone; a mark in the photo or a retrieved source has to show it.
