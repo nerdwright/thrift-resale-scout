@@ -160,14 +160,15 @@ At wrap up, add one line: `Scan finds: 14 leads · 9 checked · 3 bought`. In an
 ## Settings
 
 ```yaml
-thrift_scout_settings:
-  scan:
-    mode: auto               # auto | focus_only | always
-    marked_photo: always     # always | on_request
-    detailed_leads: 6
-    max_comp_searches: 8     # per photo
-    background_leads: 3
-    show_passes: true        # red boxes
+nerdwright_resale:
+  thrifting:
+    scan:
+      mode: auto               # auto | focus_only | always
+      marked_photo: always     # always | on_request
+      detailed_leads: 6
+      max_comp_searches: 8     # per photo
+      background_leads: 3
+      show_passes: true        # red boxes
 ```
 
 ## Helpers (Python with Pillow; `frames` also needs ffmpeg)

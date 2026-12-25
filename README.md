@@ -66,26 +66,37 @@ Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [n
 - Slow sellers (sell-through under 30%) need double the profit.
 - Have a reseller permit? Say so, and tax drops out of COGS.
 
-## Tune the rules
+## Your settings (shared across Nerdwright resale plugins)
 
-Every threshold is a setting. Say your rule in chat ("my rule is 4× and $20 net"), switch profiles ("use legacy-0.4.5 rules"), or paste a block into your Claude Project instructions:
+Thrifting Assistant, Listing Assistant, and Sourcing Scout share one settings block, `nerdwright_resale`. Each plugin reads the `shared` part plus its own section, so you set your tax rate or buy rules once.
+
+Claude looks for your settings in this order:
+1. What you say in chat ("my rule is 4× and $20 net", "use legacy-0.4.5 rules").
+2. A `nerdwright_resale` block in your Claude Project instructions (or pasted at the start of a chat).
+3. Built-in defaults.
+
+The first time it runs on defaults, Claude offers four quick setup questions and then gives you a ready block to paste into your project instructions. The plugin doesn't use Claude's memory: your settings live only where you put them.
 
 ```yaml
-thrift_scout_settings:
-  profile: my-test
-  buy_rules:
-    tiers:
-      - { cogs_below: 20,   multiple: 3,   min_profit: 15 }
-      - { cogs_below: 100,  multiple: 2,   min_profit: 25 }
-      - { cogs_below: null, multiple: 1.75, min_profit: 100 }
-  str:
-    bands: { fast: 60, healthy: 50, slower: 30 }
-  costs:
-    sales_tax_rate: 0.08
-    reseller_permit: none
+nerdwright_resale:
+  schema: 1
+  shared:
+    costs:
+      sales_tax_rate: 0.08
+      reseller_permit: none
+    buy_rules:
+      profile: my-test
+      tiers:
+        - { cogs_below: 20,   multiple: 3,    min_profit: 15 }
+        - { cogs_below: 100,  multiple: 2,    min_profit: 25 }
+        - { cogs_below: null, multiple: 1.75, min_profit: 100 }
+  thrifting:
+    pricing_mode: ask
+    str:
+      bands: { fast: 60, healthy: 50, slower: 30 }
 ```
 
-Ask "what if my rule were 2.5× and $12?" or "compare default vs legacy-0.4.5" and Claude re-scores the board without new searches, listing only the items whose verdict changes. Every PROFIT line names the rule it used. Full schema: `skills/thrifting-assistant/references/settings.md`.
+Ask "what if my rule were 2.5× and $12?" or "compare default vs legacy-0.4.5", and Claude re-scores the board without new searches. It lists only the items whose verdict changes. Every PROFIT line names the rule it used. Ask "what are my settings?" to see each value and where it came from. A 0.5.x `thrift_scout_settings` block still works. The full schema is in `skills/thrifting-assistant/references/shared-config.md`, and what the rule keys mean is in `references/settings.md`.
 
 ## Fakes and reproductions
 
@@ -95,7 +106,7 @@ Claude prices a suspect item as if genuine (labeled "if genuine"), and as the li
 
 After a quick first pass, Claude checks how fast each BUY item sells (MAYBE and PASS items are skipped, so bulk hauls stay fast): eBay sold in the last ~90 days ÷ (sold + active). 60%+ is fast, 50–59% healthy, 30–49% slower, under 30% slow. Slow sellers drop to MAYBE unless profit clears double your minimum.
 
-STR needs Claude in Chrome connected to a browser that's signed into eBay, so the counts come from your own session without bot checks. It only opens eBay search pages and never clicks buy, bid, offer, or account controls. Without a connected browser, the card says "STR: not checked" and the verdict still goes out.
+STR uses Claude in Chrome with your own browser. It only opens eBay search pages and never clicks buy, bid, offer, or account controls. If eBay shows a check or sign-in page, Claude stops and doesn't try to get past it. Without a connected browser, or after such a page, the card says "STR: not checked" and the verdict still goes out.
 
 Shipping math assumes the buyer pays shipping on every platform, plus $1 packaging per item. Say "I offer free shipping" to change it.
 
@@ -118,10 +129,11 @@ Fee math uses US fees as of November 2026: eBay 13.6% final value fee for most c
 
 ## What this plugin runs, fetches, sends, and stores
 
-- **Runs:** nothing of its own. The plugin is instructions only: one skill, eight reference files, and twelve category packs. No hooks, script files, MCP servers, or connectors. If code execution is turned on in your Claude account, Claude may use it in its own workspace to enlarge parts of a shelf photo, pull frames from a video, draw the boxes, or read a QR code on a garment tag. `opportunity-scan.md` includes a short Python example for this.
+- **Runs:** nothing of its own. The plugin is instructions only: one skill, nine reference files, and twelve category packs. No hooks, script files, MCP servers, or connectors. If code execution is turned on in your Claude account, Claude may use it in its own workspace to enlarge parts of a shelf photo, pull frames from a video, draw the boxes, or read a QR code on a garment tag. `opportunity-scan.md` includes a short Python example for this.
 - **Fetches:** Claude uses its own built-in web search and web fetch, when they're turned on in your account, to read public marketplace and price pages.
+- **Browser (sell-through only):** if you've connected Claude in Chrome, Claude opens one tab in your browser and reads ebay.com search result counts (and Seller Hub Research, if your account has it) for up to 6 BUY items per board, one page at a time, then closes the tab. It stops for the rest of the board at any CAPTCHA, verification, or sign-in page; it never solves a check, signs in, tries another browser or tab, or clicks buy, bid, offer, watch, message, or account controls. It may wait and retry one search once after a slow or rate-limited page. Without a connected browser, nothing is opened and the card says "STR: not checked".
 - **Sends:** item details only (brand, model, style code, size, material) go into those searches and into the search links. Photos stay in your conversation and are never sent to another service by the plugin. Nerdwright receives nothing.
-- **Stores:** nothing. The plugin doesn't save finds, prices, or your buy rules or settings, and asks Claude not to save them to memory unless you ask. Conversation retention follows your Claude account settings.
+- **Stores:** nothing. It doesn't read or write Claude's memory; your settings live in the block you paste into your project instructions. Conversation retention follows your Claude account settings.
 - **Links:** search links open public pages on ebay.com, poshmark.com, vinted.com, stockx.com, grailed.com, abebooks.com, and google.com (price-guide and hallmark searches). Thrifting Assistant isn't affiliated with or endorsed by any of them.
 
 ## Limits
