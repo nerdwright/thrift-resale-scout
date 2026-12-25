@@ -35,6 +35,13 @@ thrift_scout_settings:
     packaging: { small: 1, medium: 3, large: 6 }
     shipping:  { small: 8, medium: 15, large: 30 }
     wearables_shipping: { apparel: 8, bulky: 10, shoes: 14 }
+  scan:                       # wide photos and videos (see opportunity-scan.md)
+    mode: auto                # auto | focus_only | always
+    marked_photo: always      # always | on_request
+    detailed_leads: 6
+    max_comp_searches: 8      # per photo
+    background_leads: 3
+    show_passes: true
   market: US
 ```
 
@@ -56,6 +63,7 @@ Before using a user value, check it. If one fails, keep the previous value for t
 - Tiers sorted by `cogs_below`, last one `null`.
 - STR bands: 0 < slower < healthy < fast ≤ 100. `slow_profit_factor` ≥ 1.
 - `sales_tax_rate` between 0 and 0.15. `reseller_permit` is `none` or `permit`.
+- `scan`: counts are whole numbers ≥ 0; `mode` and `marked_photo` use the listed words.
 - Unknown keys: ignore and name them once.
 
 ## Showing which rules applied

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.0 — 2026-12-25
+
+**Opportunity scan:** find the things the user didn't notice. From two days of field trials with wide shelf photos and short videos.
+
+- New `references/opportunity-scan.md`. Decides focus vs. scan from the photo; looks at enlarged tiles twice (name everything, then hunt for hidden, sideways, boxed, and misplaced items); uses the category packs' Value drivers as the watch list.
+- **The photo always comes back marked up:** green = go check, orange = pull it out, I can't see enough, red = I looked, pass.
+- **One deciding check per lead**, with what each answer means, and a price ceiling when the tag can't be read.
+- **Also spotted:** a focus photo gets its answer first, then up to 3 finds from the background.
+- **Video:** the sharpest frame from each part of a slow pan.
+- Honesty rules from field misses: shape isn't identity, tags can belong to the neighbor, never claim to see behind something.
+- Tracks whether it pays: leads, checked, bought; `found_by` for trip logs.
+- New `scan` settings. Shelf photos no longer use the haul board; piles, carts, and box lots still do.
+- Evals: `shelf-scan`, `focus-with-background`, `scan-partial-item`; `holiday-shelf` accepts the new layout.
+- 0.5.2 and 0.6.0 are reserved by open pull requests #4 and #5.
+
 ## 0.5.1 — 2026-12-22
 
 From a field mistake: a Blink camera was called a BUY on the advice that a reset clears the previous owner. It doesn't; the camera stayed registered to someone else's account.

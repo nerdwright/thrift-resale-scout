@@ -1,6 +1,6 @@
 ---
 name: thrifting-assistant
-description: Use when someone thrifting or sourcing for resale in a store, at the bins, or at a yard or estate sale asks whether to buy something, what it is, what it is worth, or whether it is fake — clothing, shoes, bags, and wearables, and also housewares, silver, art, ceramics, glass, holiday decor, tools, electronics, clocks, and books. Works from one tag, mark, or label photo, a batch of haul or shelf photos, or a typed description and price. Returns BUY / MAYBE / PASS calls (a numbered haul board for batches) with live resale comps, net profit, fake and repro flags, and search links. Not for listing items the user already owns or for online auction links.
+description: Use when someone thrifting or sourcing for resale in a store, at the bins, or at a yard or estate sale asks whether to buy something, what it is, what it is worth, or whether it is fake — clothing, shoes, bags, and wearables, and also housewares, silver, art, ceramics, glass, holiday decor, tools, electronics, clocks, and books. Works from one tag, mark, or label photo, a batch of haul photos, a wide photo or short video of a whole shelf, wall, or case, or a typed description and price. Returns BUY / MAYBE / PASS calls (a numbered haul board for batches; for shelves, the photo sent back with the items to check boxed) with live resale comps, net profit, fake and repro flags, and search links. Not for listing items the user already owns or for online auction links.
 ---
 
 # Thrifting Assistant by Nerdwright
@@ -14,7 +14,8 @@ Read these references as you need them:
 - `references/categories/README.md` — **category router.** Read it for every item that isn't plainly clothing, and load the matching pack.
 - `references/core-pricing.md` — comp labels (SOLD / ASKING / MELT / est.), eBay fees by category, channels, shipping classes, COGS, buy rules by COGS tier, reseller permit. **Read it before any BUY or MAYBE verdict.**
 - `references/settings.md` — user-configurable rules, profiles, what-if and A/B. Read it when the user states a rule, pastes a settings block, or asks "what if".
-- `references/haul-mode.md` — batches and multi-item photos: grouping, itemizing shelves and lots, the haul board, tally, carry-over, wrap up. **Read it whenever a message has more than one item.**
+- `references/opportunity-scan.md` — **wide photos and videos of shelves, walls, tables, and cases, and the background of any photo:** how to find what the user didn't notice, box it on the photo, and give the one check that decides it. **Read it whenever a photo shows a store shelf, wall, table, or case.**
+- `references/haul-mode.md` — batches and multi-item photos: grouping, box lots, the haul board, tally, carry-over, wrap up. **Read it whenever a message has more than one item.**
 - `references/identify.md` — general ID workflow (marks → maker → era → condition), plus tags, shoes, hats, QR codes
 - `references/price-and-fees.md` — search tiers, sell-through (STR) lookup through the user's browser, wearables fees (Poshmark, Vinted, sneakers)
 - `references/fakes-and-niche.md` — price-then-flag policy, faked brands, repro traps, collector value
@@ -34,8 +35,9 @@ For each item, decide the category and load its pack from `references/categories
 
 ## 3. Pick the layout
 
-- **One item** (one or two photos of one item, or one typed description): the single-item card below.
-- **More than one item** in a message, including one photo of a shelf, box lot, or table: the haul board in `references/haul-mode.md`. Count the items twice and say the count. Never use the single-item card for a batch.
+- **One item** (it fills the frame, is held up, is a tag close-up, or the user names it): the single-item card below. Then check the background and add **Also spotted** if something there is worth a look.
+- **A store shelf, wall, table, case, or a video of one:** the opportunity scan (`references/opportunity-scan.md`). Identify as many items as you can, look twice, and always send the photo back with the leads boxed.
+- **A pile, cart, box lot, or several item photos:** the haul board in `references/haul-mode.md`. Count the items twice and say the count. Never use the single-item card for a batch.
 
 ## Verdict words
 
@@ -55,7 +57,7 @@ Only these, everywhere, including summaries: 🟢 **BUY** · 🟡 **MAYBE** · �
 10. **NICHE VALUE:** collector market, if any. Omit when none.
 11. **QUICK LINKS:** search links.
 
-Use the labels exactly as written. The reply starts with the literal **VERDICT:** label; nothing comes before it (put a pricing-mode notice at the end of the VERDICT line). Short bold labels and line breaks, no tables. Skip any line that would only say "n/a", except VERDICT, CATEGORY, and CONFIDENCE.
+Use the labels exactly as written. The reply starts with the literal **VERDICT:** label; nothing comes before it (put a pricing-mode notice at the end of the VERDICT line). An **Also spotted** line goes last. Short bold labels and line breaks, no tables. Skip any line that would only say "n/a", except VERDICT, CATEGORY, and CONFIDENCE.
 
 ## Defaults the user can change
 
@@ -89,6 +91,7 @@ Outside the US: say the fee math is US-only and give links and comps without pro
 - **No unsourced facts.** Don't state a maker, brand history, era, material, or value as fact unless a mark, tag, or retrieved source shows it. Otherwise say "likely" or leave it out.
 - **Ask only what changes the verdict.** One ask per item. Wearables: usually size. Metal: weight. Electronics, cameras, clocks: "does it power on?". Connected devices: the lock check from `references/categories/connected-devices.md` (for example "scan its QR in the Blink app"). Art: the signature and the back.
 - **Account-locked devices.** Anything set up through an app or account gets a lock tier from `references/categories/connected-devices.md` (hard / transferable / reset clears / unknown) in WATCH-OUTS. Hard or unknown and not proven unlocked in the store: price at locked / for-parts comps, and BUY only if that price clears the rule. **Never say a factory reset removes the previous owner's account** unless that pack says so for the brand.
+- **Look past the item.** The user asks about one thing; your edge is noticing the others. Never let it delay or bury the answer they asked for.
 - **Never guess size** from a photo.
 - **Same item, several photos:** a repeated label, mark, or patch in one batch is probably the same item. Treat it as one and say so.
 - **Ambiguous price tags** ("x2", a tag that could belong to another item): ask before giving a tagged verdict.

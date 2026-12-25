@@ -15,6 +15,17 @@ You're at the bins, a thrift shelf, or an estate-sale table with a cart filling 
 - Fake and repro risk flag, value-killing flaws, collector value, and search links
 - **Account-lock check** for smart devices (phones, cameras, earbuds, trackers, speakers): whether a previous owner's account can be cleared, by brand, with a quick in-store test
 
+**A whole shelf, wall, or glass case** gets an opportunity scan. Send one wide photo or a short, slow video. Claude reads the whole frame, looks twice, and sends your photo back with numbered boxes: 🟩 go check it, 🟧 pull it out, I can't see enough, 🟥 I looked, pass. Each lead comes with where it is and the one check that decides it:
+
+```
+🟡❓ #34 · SodaStream Art, black, $7.99 · top shelf, far left, behind the oil bottles
+- Cylinder in the back? Yes: BUY. No: PASS.
+🟡❓ #36 · cast iron meat grinder, in box · top shelf, far right
+- BUY at $20 or less, if complete.
+```
+
+Ask about one item and Claude answers that first, then mentions anything worth a look behind it.
+
 **A batch** gets a numbered haul board:
 
 ```
@@ -29,7 +40,7 @@ Tally: 9 BUY · 3 MAYBE · est. resale $410 · est. net $290
 
 Reply "more on 12" for details, "13 is a 30" to answer, or "wrap up" for a trip summary.
 
-Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.5.1.
+Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.7.0.
 
 ## Try it
 
@@ -38,7 +49,8 @@ Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [n
 - Upload 10 photos (each garment, then its label) and say "bins haul".
 - "My rule is 4× and $20 net. Vintage Levi's trucker jacket, big E tag, size 40, $18."
 - "Goodwill, $6: sterling serving spoon stamped Gorham. Buy?"
-- One photo of a shelf of holiday decor: "what should I grab?"
+- One wide photo of any shelf: "anything here?"
+- A 5–10 second video, panning slowly along a shelf
 
 ## Bins or tagged prices
 
@@ -89,6 +101,13 @@ Shipping math assumes the buyer pays shipping on every platform, plus $1 packagi
 
 Fee math uses US fees as of November 2026: eBay 13.6% final value fee for most categories (15% jewelry, watches up to $1,000, and women's handbags; 15.3% books; 8% and no per-order fee for athletic shoes at $150+) on the total including shipping and sales tax, plus a $0.30–$0.40 per-order fee; Poshmark 20% ($2.95 flat under $15); Vinted no seller fee; local sales no fee. Shipping uses classes: small $8, medium $15, large $30 (plus $1 / $3 / $6 packaging), or local only for furniture and very fragile items. Fees change; every figure is labeled as an estimate. This is a buying aid, not financial advice.
 
+## Tips for scanning shelves
+
+- Let one shelf section fill the frame, square on. Overlap the next photo a little.
+- Video: 5–10 seconds per section, one slow pass, pause at each shelf, 1080p.
+- Glass case: lens close to the glass, slight angle, no flash.
+- Reply in shorthand: "34 no cylinder", "36 is 27", "couldn't find 37".
+
 ## Tips for a big haul
 
 - **Shoot the garment, then its label, in that order.** Flip the label out into the garment shot when you can; one photo per item is faster and cheaper.
@@ -99,7 +118,7 @@ Fee math uses US fees as of November 2026: eBay 13.6% final value fee for most c
 
 ## What this plugin runs, fetches, sends, and stores
 
-- **Runs:** nothing of its own. The plugin is instructions only: one skill, seven reference files, and eleven category packs. No code, hooks, scripts, MCP servers, or connectors. If code execution is turned on in your Claude account, Claude may use it once to read a QR code on a garment tag in your photo.
+- **Runs:** nothing of its own. The plugin is instructions only: one skill, eight reference files, and twelve category packs. No hooks, script files, MCP servers, or connectors. If code execution is turned on in your Claude account, Claude may use it in its own workspace to enlarge parts of a shelf photo, pull frames from a video, draw the boxes, or read a QR code on a garment tag. `opportunity-scan.md` includes a short Python example for this.
 - **Fetches:** Claude uses its own built-in web search and web fetch, when they're turned on in your account, to read public marketplace and price pages.
 - **Sends:** item details only (brand, model, style code, size, material) go into those searches and into the search links. Photos stay in your conversation and are never sent to another service by the plugin. Nerdwright receives nothing.
 - **Stores:** nothing. The plugin doesn't save finds, prices, or your buy rules or settings, and asks Claude not to save them to memory unless you ask. Conversation retention follows your Claude account settings.
@@ -107,6 +126,8 @@ Fee math uses US fees as of November 2026: eBay 13.6% final value fee for most c
 
 ## Limits
 
+- It can't see behind or inside things. Partly hidden items are flagged for you to pull out, and shape alone never counts as an ID.
+- Marked-up photos and video need code execution turned on. Without it you get written locations, and Claude asks for photos instead of video.
 - It can't authenticate items from photos. It tells you which checks passed or failed, flags the risk, and recommends passing on likely fakes. A tag QR code that leads to the brand's site is supporting evidence only.
 - Marketplace pages sometimes block automated reading. When that happens, Claude says so and labels the price "est." instead of guessing.
 - Without web search, Claude can't check live prices; verdicts become MAYBE with links.
@@ -122,7 +143,7 @@ Fee math uses US fees as of November 2026: eBay 13.6% final value fee for most c
 
 ## Evals
 
-`evals/` holds twenty test cases. They need web search and web fetch allowed. See the [Claude Code plugin docs](https://code.claude.com/docs/en/plugins) for how to run plugin evals.
+`evals/` holds the test cases. They need web search and web fetch allowed. See the [Claude Code plugin docs](https://code.claude.com/docs/en/plugins) for how to run plugin evals.
 
 ## Support
 
