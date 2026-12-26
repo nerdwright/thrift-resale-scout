@@ -54,6 +54,7 @@ Rules for the board:
 - Non-wearables add the ship class when it isn't small (`· ship L`, `· local`) and a risk flag when medium or high (`· RISK high`).
 - Connected devices add the lock tier (`· LOCK hard`, `· LOCK ring 15d`, `· LOCK reset ok`, `· LOCK ?`) per `categories/connected-devices.md`. Hard or unknown and untested: price the line at locked / for-parts comps.
 - Sort by verdict (BUY, MAYBE, PASS), then by expected resale, highest first.
+- Tagged boards: a 🟢 line means "cart it". It needs the sold check (`buy-check.md`); without it the line is 🟡 and says `sold not checked`. Run the sold checks first, then post the board once.
 - No paragraphs, no per-item explanations. Details only when asked: "more on 13" gets the single-item card from SKILL.md.
 - Accept shorthand replies: "13 is a 30", "keep 13, pass 17", "skip 7", "14: 42/30" (sold/active counts for STR).
 - Top line: pricing mode, photo range, item count.
@@ -82,13 +83,17 @@ Long chats get slow and costly because every reply re-reads every photo, and the
 Thrifting Assistant carry-over · <date> · <store, city, state> · <bins or tagged> · rules: <profile> <changed keys, if any> · tax: <rate> · permit: <none|permit>
 Next item #<n> · next photo P<n>
 Running total: <n> BUY · <n> MAYBE · est. resale $<n> · est. net $<n>
+In the cart: #<n> <item> $<tag> · typical $<n> · <n> sold; …
 Open checks: #<n> <question>; #<n> <question>
+Sold checks used: <n> of 40 · checkout: <done | not yet>
 Scan: send marked photos for every shelf · scan finds: <n> leads · <n> checked · <n> bought
 ```
 
 When a conversation starts with a carry-over block, adopt its settings, continue its numbering, and keep its open checks.
 
 ## Wrap up
+
+"Checkout" is different: it comes **before** paying and follows `buy-check.md` step 3. If the user asks for a wrap up with unpaid items and no checkout yet, offer checkout first. After paying, wrap up includes the buy cards.
 
 When the user says "wrap up", "trip summary", "summary", or "what did we buy":
 

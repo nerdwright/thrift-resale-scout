@@ -52,7 +52,7 @@ Then drop the obvious passes with no search. Search comps for the best leads, se
 
 - Don't box plain passes nobody would reach for; count them in words.
 - An orange item is a question, not a value claim. Say what you can see and what would make it interesting. Give no price unless you can name what it likely is.
-- The verdict words stay BUY / MAYBE / PASS. Green and orange are 🟡❓ until the check is done. Give 🟢 BUY straight from a scan only when the identity and the price tag are both readable, a SOLD price was retrieved, and nothing is left to check.
+- The verdict words stay BUY / MAYBE / PASS. Green and orange are 🟡❓ until the check is done. Give 🟢 BUY, cart it straight from a scan only when the identity and the price tag are both readable, the sold check passed (`buy-check.md`), and nothing is left to check.
 
 ## 5. The deciding check
 
@@ -75,7 +75,7 @@ Common checks: missing part or accessory · powers on · chips on every rim · m
 
 Round down. Example: net $45 → $15 all-in → tag up to $13.88 at 8% tax → "BUY at $13 or less". With the user's own rules, work it out from theirs. If sell-through is known to be slow, use the doubled minimum profit. In bins mode there is no ceiling: say "grab it if…" and give the check only.
 
-No SOLD price found: say so, give ASKING, and keep it MAYBE. Don't turn asking prices into a firm ceiling.
+Run the sold check on the best leads before sending the board: it counts toward the same limits. No SOLD price found: say so, give ASKING, and keep it MAYBE. Don't turn asking prices into a firm ceiling.
 
 ## 6. Send the picture back, then the words
 
