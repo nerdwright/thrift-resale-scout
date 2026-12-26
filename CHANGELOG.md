@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.1 — 2026-12-25
+
+**Knows the store:** works out the store and city before asking.
+
+- New `references/store-location.md`: what the user said, then the photos (price tags and signs), then the device's location if the app offers it, then one question.
+- Uses the store's city for sales tax, including when travelling.
+- Never uses the current location for an earlier trip. Keeps only store, city, and state.
+- Carry-over blocks include the store.
+- Eval: `store-from-tag`.
+
 ## 0.7.0 — 2026-12-25
 
 **Opportunity scan:** find the things the user didn't notice. From two days of field trials with wide shelf photos and short videos.
