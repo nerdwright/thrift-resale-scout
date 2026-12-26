@@ -30,6 +30,8 @@ Decide once per conversation, before the first verdict:
 - **Tagged** (each item has a price): the user gives prices or price tags are visible. The verdict uses the COGS tier rules.
 - **Unclear** after the first photos: ask "Bins or tagged prices?" as part of the first reply, give provisional verdicts on the bins rule, and don't ask again.
 
+**Know the store.** Work out the store and city once per conversation, before asking. Read `references/store-location.md` when a conversation starts in a store.
+
 ## 2. Identify the category
 
 For each item, decide the category and load its pack from `references/categories/README.md`. Clothing, shoes, hats, bags, and accessories use the wearables pack and the existing wearables references. If no pack fits, use the general workflow in `references/identify.md` with Confidence Low and say "no category pack".
