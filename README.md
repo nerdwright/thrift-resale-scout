@@ -13,7 +13,7 @@ You're at the bins, a thrift shelf, or an estate-sale table with a cart filling 
 - **Resale range** from live searches, labeled SOLD, ASKING, MELT (for metals), or est.
 - **Net profit** on eBay, Poshmark, Vinted, or local, with a shipping class and the buy rule used
 - Fake and repro risk flag, value-killing flaws, collector value, and search links
-- **Account-lock check** for smart devices (phones, cameras, earbuds, trackers, speakers): whether a previous owner's account can be cleared, by brand, with a quick in-store test
+- **Account-lock check** for smart devices (phones, cameras, earbuds, trackers, speakers, home hubs, alarm panels): whether an ordinary buyer can set it up and whether a previous owner's account can be cleared, with a quick in-store test. No proof, no BUY
 
 **A whole shelf, wall, or glass case** gets an opportunity scan. Send one wide photo or a short, slow video. Claude reads the whole frame, looks twice, and sends your photo back with numbered boxes: 🟩 go check it, 🟧 pull it out, I can't see enough, 🟥 I looked, pass. Each lead comes with where it is and the one check that decides it:
 
@@ -40,7 +40,7 @@ Tally: 9 BUY · 3 MAYBE · est. resale $410 · est. net $290
 
 Reply "more on 12" for details, "13 is a 30" to answer, or "wrap up" for a trip summary.
 
-Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.7.1.
+Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.7.2.
 
 ## Try it
 

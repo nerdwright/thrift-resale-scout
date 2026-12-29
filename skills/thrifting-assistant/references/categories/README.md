@@ -15,11 +15,11 @@ Load the pack that matches the item. Every pack uses the same six headings (ID c
 | `books-ephemera.md` | Books, magazines, comics, maps, postcards, records-adjacent paper, signed items |
 | `asian-art-textiles.md` | Chinese, Japanese, Korean, and other Asian art and objects; robes, embroidery, rugs, quilts, vintage textiles |
 | `furniture-local.md` | Furniture, mirrors, large lamps, anything heavy or bulky: local channel only |
-| `connected-devices.md` | **Add-on pack:** anything set up through an app or account (phones, tablets, laptops, smart watches, earbuds, trackers, smart cameras and doorbells, smart speakers, thermostats, robot vacuums, streaming boxes, VR headsets, consoles, Wi-Fi mesh). Load it **with** the item's own pack. |
+| `connected-devices.md` | **Add-on pack:** anything set up through an app or account (phones, tablets, laptops, smart watches, earbuds, trackers, smart cameras and doorbells, smart speakers, thermostats, robot vacuums, streaming boxes, VR headsets, consoles, Wi-Fi mesh, smart home hubs, alarm panels, smart locks, landlord or installer gear). Load it **with** the item's own pack. |
 
 Rules:
 
-- **Connected devices always get two packs:** their own (usually `electronics-cameras-clocks.md`) plus `connected-devices.md` for the account-lock tier. Never give BUY on one without naming its lock tier.
+- **Connected devices always get two packs:** their own (usually `electronics-cameras-clocks.md`) plus `connected-devices.md` for the account-lock tier. Never give BUY on one without naming its lock tier and passing the pack's setup gate.
 
 - **Scanning a shelf:** load the packs for what's on it and use their Value drivers as the watch list (`../opportunity-scan.md`).
 - One item, one pack. If two fit (a sterling-mounted glass vase), use the pack for the part that carries the value and mention the other.
