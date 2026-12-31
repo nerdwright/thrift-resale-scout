@@ -49,6 +49,8 @@ eBay shows sold results only to signed-in users (since July 2026), so this uses 
 | The typical price misses the rule | 🔴 PASS |
 | Sold prices couldn't be checked | 🟡 MAYBE at best. The verdict line says **"sold prices not checked"** |
 
+**Connected devices also need the setup gate** (`categories/connected-devices.md`). Sold prices for working units don't open it: gate closed means 🟡 at best here, and ❓ YOUR CALL or ↩️ PUT BACK at checkout, never ✅ PAY, unless the for-parts sold price clears the rule.
+
 **Judge the way it will be sold.** If an item could go as one lot or be split up, work out both. Judge on the lower profit unless the user has chosen, and name the plan: "as one set of 6". Splitting means more boxes, more fees, and more work.
 
 **Couldn't check? Hand over a 10-second version.** Give the tap link and the price that decides it:

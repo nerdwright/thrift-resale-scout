@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.1 — 2026-12-30
+
+**Setup gate:** a connected device can't be a BUY until there's proof a new owner can set it up.
+
+- Why: a smart home hub was correctly flagged "LOCK: unknown", then called BUY anyway because it was cheap and looked unused. It turned out to need an installer account.
+- `connected-devices.md`: asks two questions (can an ordinary buyer set up this model, and is this unit free?), lists what opens the gate, and allows no exceptions for price or condition.
+- New 🟣 **pro-only** tier: Alloy / SmartRent hubs and Alarm.com panels. Hubs, alarm panels, smart locks, and landlord or installer gear are now in scope.
+- Powering on, going online, a ping, and a factory reset are named as not proof.
+- A general 2-minute in-store check, listing wording for unverified devices, and a Field results table.
+- Evals: `account-lock-pro-only`, `account-lock-unlisted`.
+- `buy-check.md`: good sold prices don't open the gate, and checkout doesn't either.
+
 ## 0.8.0 — 2026-12-26
 
 **Shelf to register in three steps:** quick in the aisle, certain before paying. From a field miss: a 🟢 BUY on a set of 6 glasses rested on two sold prices from web search, with sell-through "not checked". At home the typical price was lower and they barely sell.
