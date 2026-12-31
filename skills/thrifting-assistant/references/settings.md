@@ -35,8 +35,13 @@ nerdwright_resale:
       bands: { fast: 60, healthy: 50, slower: 30 }   # % thresholds; below `slower` is slow
       window_days: 90
       slow_profit_factor: 2     # slow STR multiplies the min profit (and bins_min_net) by this
-      lookup: buy_only          # buy_only | buy_and_close_maybe | off
-      lookup_limit: 6           # per haul board
+      lookup: checkout          # checkout (default) | buy_only | buy_and_close_maybe | off
+      lookup_limit: 6           # per haul board in the aisle; checkout covers the whole cart
+    sold_check:                 # see buy-check.md
+      mode: required            # required | preferred
+      min_close_matches: 5      # fewer in window_days = MAYBE at best
+      per_message: 12
+      per_trip: 40
     shipping: { small: 8, medium: 15, large: 30 }
     packaging: { small: 1, medium: 3, large: 6 }
     wearables_shipping: { apparel: 8, bulky: 10, shoes: 14 }
@@ -69,6 +74,7 @@ Before using a user value, check it. If one fails, keep the previous value for t
 - Tiers sorted by `cogs_below`, last one `null`.
 - STR bands: 0 < slower < healthy < fast ≤ 100. `slow_profit_factor` ≥ 1.
 - `sales_tax_rate` between 0 and 0.15. `reseller_permit` is `none` or `permit`.
+- `sold_check`: counts are whole numbers ≥ 1; `mode` is `required` or `preferred`.
 - `scan`: counts are whole numbers ≥ 0; `mode` and `marked_photo` use the listed words.
 - Unknown keys: ignore and name them once.
 

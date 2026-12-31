@@ -91,9 +91,10 @@ Tagged mode. The rule set is a **user setting**; these are the `default` profile
 
 - **Net** = the realistic payout after fees, shipping effect, and packaging on the best realistic channel.
 - **Profit** = net − COGS.
-- **BUY** needs the multiple **and** the min profit **and** Confidence Medium or High. Both thresholds apply; the stricter one binds (net ≥ max(multiple × COGS, COGS + min profit)).
+- **BUY** needs real sold prices (`buy-check.md` step 2), the multiple **and** the min profit at the typical sold price, **and** Confidence Medium or High. Both thresholds apply; the stricter one binds (net ≥ max(multiple × COGS, COGS + min profit)).
 - **Risk cap** applies after the rule: RISK medium caps the verdict at MAYBE; RISK high gets a PASS recommendation (`fakes-and-niche.md`).
-- **Slow sell-through** (STR below the slow threshold, default < 30%, on the item that carries ≥ 50% of the net) multiplies the min profit by the slow factor (default 2×).
+- **More than one way to sell it** (one lot or split): judge on the lower profit unless the user has chosen, and name the plan.
+- **Slow sell-through**, checked at checkout (STR below the slow threshold, default < 30%, on the item that carries ≥ 50% of the net) multiplies the min profit by the slow factor (default 2×).
 - At 2× the > $100 tier's $100 floor never binds (2× COGS already leaves profit ≥ COGS > $100). That is intentional for now; see `settings.md` to try 1.75×.
 - **Bins mode:** no tag price, so no multiple and no COGS. BUY needs net ≥ the bins minimum net (default $15, same as the < $20 tier's min profit). Slow STR doubles it.
 - Always say the rule used in PROFIT: `rule: default · tier <$20 (3× / $15)`.

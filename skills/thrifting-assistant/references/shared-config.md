@@ -35,13 +35,15 @@ nerdwright_resale:
     docs:                                  # where logs live, if the user keeps them in project docs
       change_log: <project doc path>
       request_ledger: <project doc path>
+      buy_log: <doc or sheet>              # where buy cards go, if the user keeps one
 
   thrifting:                   # Thrifting Assistant
     pricing_mode: ask                      # ask | bins | tagged
     buy_rules: <optional override of shared.buy_rules for in-store buying>
     str:                                   # see settings.md for all keys
-      lookup: buy_only                     # buy_only | buy_and_close_maybe | off
+      lookup: checkout                     # checkout | buy_only | buy_and_close_maybe | off
       bands: { fast: 60, healthy: 50, slower: 30 }
+    sold_check: { mode: required, min_close_matches: 5 }   # see buy-check.md
     shipping: { small: 8, medium: 15, large: 30 }
     scan: { mode: auto, marked_photo: always }   # shelf photos and videos; see opportunity-scan.md
     categories_skip: []                    # e.g. [furniture]

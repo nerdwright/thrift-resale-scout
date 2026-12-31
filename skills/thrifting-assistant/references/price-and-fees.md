@@ -16,9 +16,12 @@ Searching every item is slow and costly in a big haul. Match the effort to the i
 
 With web search available, single-item questions always get at least a quick search.
 
+These tiers are the **first pass** of `buy-check.md`. On tagged items, anything promising then gets the sold check there before it can be a BUY.
+
 ## Comps and hygiene
 
 - Search the style code first (usually an exact match), then brand + model + size + condition.
+- **Price from the typical (median) close match, not the best one.** Match the number of pieces too: a set of 4 isn't a comp for a set of 6.
 - Prefer **SOLD** evidence: eBay sold or completed listings, Poshmark sold listings.
 - **eBay sites:** search ebay.com. If a result your web search already returned is a listing on another eBay country site (for example ebay.de showing "US $14,85"), label it "via eBay.de" so the user isn't confused by the formatting. Don't go to another site because a page didn't load.
 - **Outliers:** a sold price under about 30% of the other comps' median is likely an auction, bundle, or damaged item. Drop it from the range or flag it as an outlier. Don't let it pull the range down.
@@ -43,19 +46,19 @@ STR shows how fast an item sells: the share of recent listings that actually sol
 | 30–49% | Moves, slower | Buy only if net clears the minimum comfortably |
 | < 30% | Slow, crowded | Min profit doubles (slow factor); else MAYBE or PASS |
 
-**When to look it up:** only items that are already BUY after the price and net rules, unless the user explicitly asks for sell-through on an item (then check it if a browser is available, whatever the verdict). Do the quick filtering first, from photos and comps, and never spend an STR lookup on a MAYBE or a PASS; their lines show `STR –`. This applies to single items and haul boards alike. Haul boards: up to 6 BUYs per board, highest expected resale first; list the rest as "STR: skipped (limit)".
+**When to look it up:** by default at **checkout**, for everything in the cart (`buy-check.md` step 3), when far fewer items are left. In the aisle, only when the user asks ("check STR on 21") or their settings say `lookup: buy_only`; then it covers items that are already BUY, up to 6 per board, highest expected resale first, and the rest say "STR: skipped (limit)". Never spend an aisle lookup on a PASS. Lines without one show `STR –`.
 
 **How to get the counts, in this order:**
 
 1. **The user's browser (preferred).** If Claude in Chrome tools (`mcp__claude-in-chrome__*`) are available in this conversation, possibly as deferred tools you load first, use them.
    - Load the tools in one ToolSearch call: `tabs_context_mcp`, `tabs_create_mcp`, `navigate`, `find`, `get_page_text`, `browser_batch`, `tabs_close_mcp`, `list_connected_browsers`, `select_browser`.
    - Call `tabs_context_mcp` (createIfEmpty true). If exactly one browser is connected, use it. If several are connected and the tool asks you to choose, ask once with every connected browser as an option; if the user's settings (`shared.browser`) or own instructions name a preferred browser or device ID, list that one first marked (Recommended). Use the chosen browser for the rest of the conversation without asking again. If none is connected, go to step 3.
-   - Open one new tab for the whole batch and load one page at a time in it; never open parallel tabs for lookups. For each item, in one `browser_batch`: navigate to the eBay sold URL, `find` "results count heading", navigate to the eBay active URL, `find` "results count heading". **One pair of searches per item, no more.** Don't run a second, broader search when counts are low; if sold is under 5, show the STR marked "thin" and leave the verdict alone.
+   - Open one new tab for the whole batch and load one page at a time in it; never open parallel tabs for lookups. **Sold check:** the eBay sold URL only; read the count heading and the rows. **STR:** reuse the sold count and any active count you already have for the same KEYWORDS, and load only the missing page. **At most one sold page and one active page per item.** The active page works without a sign-in, so it can come from the first pass. Don't run a second, broader search when counts are low; if sold is under 5, show the STR marked "thin" and leave the verdict alone.
    - Read the heading "N results for …". Parse "6,300+" as 6300 and mark the STR "~" (eBay rounds large counts). "0 results" or a "No exact matches found" notice means 0 for that side; if both are 0, STR is "n/a, no matches". If the heading is missing, the page may still be loading: wait a moment and read it once more.
    - Close the tab when done.
    - **Stop conditions:** a CAPTCHA, a "verify yourself" page, a sign-in page, or two failed tool calls. Stop STR lookups for the rest of this board: don't solve the check, sign in, or try another browser or tab. Write "STR: not checked (eBay check)" or "STR: browser not connected" and continue with the verdict. If the page was only slow or rate-limited, waiting and trying that one search once more is fine.
    - Only open ebay.com search and Seller Hub Research pages. Never click buy, bid, offer, watch, message, listing, or account controls. Put only item keywords in the URLs.
-2. **Terapeak (optional).** If the user says their account has Seller Hub on, you may open `https://www.ebay.com/sh/research?marketplace=EBAY-US&keywords=KEYWORDS&dayRange=90&tabName=SOLD` in the same tab and read its sell-through %, total sold, and average sold price. If it redirects to a Seller Hub signup or landing page, skip it and use step 1's counts. Label Terapeak figures "Terapeak".
+2. **Terapeak (optional).** If the user says their account has Seller Hub on, you may open `https://www.ebay.com/sh/research?marketplace=EBAY-US&keywords=KEYWORDS&dayRange=90&tabName=SOLD` in the same tab and read its total sold, average sold price, and rows. Its own sell-through % is measured differently and reads much lower than this formula, so never compare it with the bands above. If it redirects to a Seller Hub signup or landing page, skip it and use step 1's counts. Label Terapeak figures "Terapeak".
 3. **No browser.** Write "STR: not checked (no browser)". Don't ask for screenshots in a haul. Accept counts if the user sends them anyway ("14: 42/30").
 
 **Keywords for STR:** tighter than comp searches, so the counts match the item: brand + model + gender + size (for example `patagonia synchilla snap-t mens L`). For non-wearables: maker + pattern or model + item type (`gorham chantilly sterling serving spoon`). Brand-level STR is too broad; always add the model or pattern. Use the same KEYWORDS for sold and active. If the counts are clearly a whole category (thousands of loose matches for a size-driven item), say "broad" and treat the STR as rough. For uncommon sizes (2XL+, petite, tall), also note when that size makes up a much bigger share of active listings than of sold ones: it sells slower than the overall STR suggests.
@@ -66,7 +69,7 @@ STR shows how fast an item sells: the share of recent listings that actually sol
 
 **Effect on the verdict:** apply the bands after the price and net rules. Slow STR (below the `slower` band, default < 30%) multiplies the minimum profit (or the bins minimum net) by the slow factor (default 2×); a BUY that no longer clears it drops to MAYBE. STR never overrides a fake-risk or condition PASS. When STR changes a verdict, say so in the verdict line ("BUY → MAYBE, STR 22%").
 
-**Speed:** about 10–15 seconds per BUY item. Run the lookups after you've worked out the verdicts, then post the board once with STR included. Don't post a board and then a second update.
+**Speed:** about 10–15 seconds per item. At checkout, run them all, then send one list. Don't post a board and then a second update.
 
 ## Net per platform (US), wearables
 
@@ -108,8 +111,8 @@ Tagged mode (each item priced):
 
 - **COGS** = tag price × (1 + sales tax), or the tag price alone with a reseller permit.
 - **Tier** from the COGS. **Multiple** = best realistic net ÷ COGS. **Profit** = net − COGS.
-- **BUY:** multiple ≥ the tier's multiple **and** profit ≥ the tier's min profit **and** confidence Medium or High.
-- **MAYBE:** close numbers, thin comps, Low confidence, no live check, or one answer would decide it.
+- **BUY (cart it):** multiple ≥ the tier's multiple **and** profit ≥ the tier's min profit, at the typical sold price from the **sold check**, **and** at least 5 close matches in 90 days, **and** confidence Medium or High.
+- **MAYBE:** close numbers, under 5 close matches, Low confidence, sold prices not checked, or one answer would decide it.
 - **PASS:** below the multiple or the min profit, or condition kills the value.
 - Then apply the STR effect, if STR was checked.
 

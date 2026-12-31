@@ -40,7 +40,20 @@ Tally: 9 BUY · 3 MAYBE · est. resale $410 · est. net $290
 
 Reply "more on 12" for details, "13 is a 30" to answer, or "wrap up" for a trip summary.
 
-Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.7.1.
+Built by [Nerdwright](https://nerdwright.com) for US resellers. Product page: [nerdwright.com/products/thrifting-assistant](https://nerdwright.com/products/thrifting-assistant/). Version 0.8.0.
+
+## From shelf to register
+
+| Step | What Claude checks | Answer |
+| --- | --- | --- |
+| **1. First pass**, every item | What it is, web search, asking prices | 🔴 PASS, or worth a closer look |
+| **2. Sold check**, promising items | Real eBay sold prices and how many sold | 🟢 BUY, cart it · 🟡 MAYBE · 🔴 PASS |
+| **3. "Checkout"**, before you pay | How fast the items in your cart sell | ✅ PAY · ↩️ PUT BACK · ❓ YOUR CALL |
+
+- Say **"starting a trip"** in the parking lot. Claude tests that it can reach sold prices.
+- eBay shows sold prices only to signed-in users, so step 2 uses your own browser through Claude in Chrome. Without it, a tagged item is 🟡 at best, and you get a link to tap and the price that decides it.
+- Say **"checkout"** before you pay.
+- Tell Claude what you bought and you get a buy card with the cost, price, and plan to use when you list it.
 
 ## Try it
 
@@ -104,9 +117,9 @@ Claude prices a suspect item as if genuine (labeled "if genuine"), and as the li
 
 ## Sell-through (STR)
 
-After a quick first pass, Claude checks how fast each BUY item sells (MAYBE and PASS items are skipped, so bulk hauls stay fast): eBay sold in the last ~90 days ÷ (sold + active). 60%+ is fast, 50–59% healthy, 30–49% slower, under 30% slow. Slow sellers drop to MAYBE unless profit clears double your minimum.
+At checkout, Claude checks how fast each item in your cart sells: eBay sold in the last ~90 days ÷ (sold + active). Say "check STR on 12" to do it sooner. 60%+ is fast, 50–59% healthy, 30–49% slower, under 30% slow. Slow sellers go to PUT BACK unless profit clears double your minimum.
 
-STR uses Claude in Chrome with your own browser. It only opens eBay search pages and never clicks buy, bid, offer, or account controls. If eBay shows a check or sign-in page, Claude stops and doesn't try to get past it. Without a connected browser, or after such a page, the card says "STR: not checked" and the verdict still goes out.
+Sold prices and STR use Claude in Chrome with your own browser. It only opens eBay search pages and never clicks buy, bid, offer, or account controls. If eBay shows a check or sign-in page, Claude stops and doesn't try to get past it. Without a connected browser, or after such a page, the card says "STR: not checked" and the verdict still goes out.
 
 Shipping math assumes the buyer pays shipping on every platform, plus $1 packaging per item. Say "I offer free shipping" to change it.
 
@@ -129,9 +142,9 @@ Fee math uses US fees as of November 2026: eBay 13.6% final value fee for most c
 
 ## What this plugin runs, fetches, sends, and stores
 
-- **Runs:** nothing of its own. The plugin is instructions only: one skill, nine reference files, and twelve category packs. No hooks, script files, MCP servers, or connectors. If code execution is turned on in your Claude account, Claude may use it in its own workspace to enlarge parts of a shelf photo, pull frames from a video, draw the boxes, or read a QR code on a garment tag. `opportunity-scan.md` includes a short Python example for this.
+- **Runs:** nothing of its own. The plugin is instructions only: one skill, eleven reference files, and twelve category packs. No hooks, script files, MCP servers, or connectors. If code execution is turned on in your Claude account, Claude may use it in its own workspace to enlarge parts of a shelf photo, pull frames from a video, draw the boxes, or read a QR code on a garment tag. `opportunity-scan.md` includes a short Python example for this.
 - **Fetches:** Claude uses its own built-in web search and web fetch, when they're turned on in your account, to read public marketplace and price pages.
-- **Browser (sell-through only):** if you've connected Claude in Chrome, Claude opens one tab in your browser and reads ebay.com search result counts (and Seller Hub Research, if your account has it) for up to 6 BUY items per board, one page at a time, then closes the tab. It stops for the rest of the board at any CAPTCHA, verification, or sign-in page; it never solves a check, signs in, tries another browser or tab, or clicks buy, bid, offer, watch, message, or account controls. It may wait and retry one search once after a slow or rate-limited page. Without a connected browser, nothing is opened and the card says "STR: not checked".
+- **Browser (sold prices and sell-through):** if you've connected Claude in Chrome, Claude opens one tab in your browser and reads ebay.com search results and counts (and Seller Hub Research, if your account has it), one page at a time: one test search per trip, up to 12 promising items per message and 40 per trip, and whatever is missing for the cart at checkout. Then it closes the tab. For asking prices it may also use a signed-out browser, if your app offers one. It stops at any CAPTCHA, verification, or sign-in page; it never solves a check, signs in, tries another browser or tab, or clicks buy, bid, offer, watch, message, or account controls. It may wait and retry one search once after a slow or rate-limited page. Without a connected browser, nothing is opened and the card says "STR: not checked".
 - **Sends:** item details only (brand, model, style code, size, material) go into those searches and into the search links. Photos stay in your conversation and are never sent to another service by the plugin. Nerdwright receives nothing.
 - **Stores:** nothing. It doesn't read or write Claude's memory; your settings live in the block you paste into your project instructions. Conversation retention follows your Claude account settings.
 - **Links:** search links open public pages on ebay.com, poshmark.com, vinted.com, stockx.com, grailed.com, abebooks.com, and google.com (price-guide and hallmark searches). Thrifting Assistant isn't affiliated with or endorsed by any of them.

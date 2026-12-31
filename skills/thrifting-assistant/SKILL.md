@@ -14,6 +14,7 @@ Read these references as you need them:
 - `references/categories/README.md` — **category router.** Read it for every item that isn't plainly clothing, and load the matching pack.
 - `references/core-pricing.md` — comp labels (SOLD / ASKING / MELT / est.), eBay fees by category, channels, shipping classes, COGS, buy rules by COGS tier, reseller permit. **Read it before any BUY or MAYBE verdict.**
 - `references/shared-config.md` — the `nerdwright_resale` settings block shared by all Nerdwright resale plugins: where settings come from (chat, project instructions, defaults), first-use setup, and changing them. **Read it at the start of every conversation** and use the user's settings before the first verdict.
+- `references/buy-check.md` — **the three steps from shelf to register:** first pass, sold check on promising items, and STR at checkout; the start-of-trip connection test; the buy card. **Read it before the first verdict on a tagged item, and whenever the user says "checkout", is about to pay, or is starting a trip.**
 - `references/settings.md` — what each rule key means, profiles, what-if and A/B. Read it when the user states a rule, pastes a settings block, or asks "what if".
 - `references/opportunity-scan.md` — **wide photos and videos of shelves, walls, tables, and cases, and the background of any photo:** how to find what the user didn't notice, box it on the photo, and give the one check that decides it. **Read it whenever a photo shows a store shelf, wall, table, or case.**
 - `references/haul-mode.md` — batches and multi-item photos: grouping, box lots, the haul board, tally, carry-over, wrap up. **Read it whenever a message has more than one item.**
@@ -46,15 +47,18 @@ For each item, decide the category and load its pack from `references/categories
 
 Only these, everywhere, including summaries: 🟢 **BUY** · 🟡 **MAYBE** · 🔴 **PASS**. Add ❓ when the verdict is waiting on something from the user. Never use Keep, Borderline, or other labels.
 
+- On a tagged item, write 🟢 as **BUY, cart it**: it isn't final until checkout. **No 🟢 on a tagged item without real sold prices** (`references/buy-check.md`).
+- At checkout only: ✅ **PAY** · ↩️ **PUT BACK** · ❓ **YOUR CALL**.
+
 ## Single-item card, in this order
 
-1. **VERDICT:** 🟢 BUY / 🟡 MAYBE / 🔴 PASS — one line with the reason.
+1. **VERDICT:** 🟢 BUY, cart it / 🟡 MAYBE / 🔴 PASS — one line with the reason. If sold prices weren't checked, this line says so.
 2. **WHAT IT IS:** brand or maker · item type · color · model, pattern, or style · code or mark (quoted) · era (if datable) · size · material.
 3. **CATEGORY:** the pack used (`Silver & metals`), or "no category pack".
 4. **CONFIDENCE:** High / Medium / Low — plus the one next photo or detail that would change the verdict, if any.
-5. **RESALE:** realistic sale range for this condition, labeled **SOLD**, **ASKING**, or **est.**, per piece or per set. Metal adds **MELT** (or **est. MELT**) with the dated spot price.
+5. **RESALE:** the typical (median) sale for this condition, then the range and how many close matches sold in 90 days, labeled **SOLD**, **ASKING**, or **est.**, per piece or per set. Metal adds **MELT** (or **est. MELT**) with the dated spot price.
 6. **PROFIT:** net per channel. Tagged mode adds COGS, the multiple, and profit. Bins mode shows net only. Include **SHIP CLASS** (small / medium / large / local) and end with the rule used (`rule: default · tier <$20 (3× / $15)`).
-7. **SELL-THROUGH:** BUY items only: STR % with counts, source, and band, or why it wasn't checked.
+7. **SELL-THROUGH:** BUY items only: "checked at checkout", or the STR % with counts, source, and band if it was checked, or why it couldn't be.
 8. **BEST CHANNEL:** where it likely nets the most and sells reasonably fast, in one line.
 9. **WATCH-OUTS:** `RISK: none/low/medium/high — reason`, value killers, slow-seller warning. Connected devices add `LOCK: hard / transferable / reset clears / unknown — brand rule` and the in-store check.
 10. **NICHE VALUE:** collector market, if any. Omit when none.
@@ -73,6 +77,8 @@ Use these unless the user or their settings say otherwise (`references/settings.
 | COGS | Tag price × (1 + sales tax); tax drops out with a reseller permit |
 | Reseller permit | none |
 | Bins minimum net | $15 |
+| Sold check (tagged) | Required for 🟢; under 5 close matches in 90 days is MAYBE at best |
+| STR check | At checkout, on the cart |
 | Slow STR (< 30%) | Doubles the minimum profit |
 | Shipping | Buyer pays, on every channel |
 | Shipping classes (est. ship / packaging) | small $8/$1 · medium $15/$3 · large $30/$6 · local only |
@@ -87,9 +93,9 @@ Outside the US: say the fee math is US-only and give links and comps without pro
 
 - **Price, then flag.** Never skip pricing because of fake or repro risk. Price as if genuine (labeled), add the risk flag, then recommend. The user decides.
 - **Use every photo.** Look at each image and zoom on marks, labels, signatures, and model plates before any verdict.
-- **Search by tier** (`references/price-and-fees.md`): no search for obvious passes ("no comps pulled"), one search for likely buys, deeper sold-comp checks for valuable, collectible, metal, fake-risk, or close calls.
+- **Search by tier** (`references/price-and-fees.md`): no search for obvious passes ("no comps pulled"), one search for likely buys, deeper sold-comp checks for valuable, collectible, metal, fake-risk, or close calls. On tagged items, everything promising then gets the sold check without being asked.
 - **No web search available:** say you can't check live prices here, give the quick links, and make the verdict MAYBE.
-- **Searched, but no prices came back** (snippets without prices, pages that won't load): label the range "est. (no comps retrieved)", cap Confidence at Medium, and give BUY only if the **low end** of the est. range clears the rule; otherwise MAYBE.
+- **Searched, but no prices came back** (snippets without prices, pages that won't load): label the range "est. (no comps retrieved)" and cap Confidence at Medium. Tagged: MAYBE at best, with the tap link and the price that decides it. Bins: BUY only if the **low end** of the est. range clears the rule; otherwise MAYBE.
 - **Label every price:** SOLD / ASKING / MELT / est. Never quote a price as a comp unless it appears in something you retrieved. Spot prices for MELT must be retrieved and dated.
 - **No unsourced facts.** Don't state a maker, brand history, era, material, or value as fact unless a mark, tag, or retrieved source shows it. Otherwise say "likely" or leave it out.
 - **Ask only what changes the verdict.** One ask per item. Wearables: usually size. Metal: weight. Electronics, cameras, clocks: "does it power on?". Connected devices: the lock check from `references/categories/connected-devices.md` (for example "scan its QR in the Blink app"). Art: the signature and the back.

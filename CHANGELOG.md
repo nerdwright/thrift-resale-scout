@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.8.0 — 2026-12-26
+
+**Shelf to register in three steps:** quick in the aisle, certain before paying. From a field miss: a 🟢 BUY on a set of 6 glasses rested on two sold prices from web search, with sell-through "not checked". At home the typical price was lower and they barely sell.
+
+- New `references/buy-check.md`:
+  1. **First pass:** photo ID, web search, and signed-out eBay asking prices. Asking prices can rule an item out, never in.
+  2. **Sold check:** promising tagged items get one eBay sold page in the user's browser, without being asked. Typical price, not the best one. Under 5 close matches in 90 days is MAYBE at best.
+  3. **Checkout:** STR on the whole cart, then one ✅ PAY / ↩️ PUT BACK / ❓ YOUR CALL list.
+- **No 🟢 on a tagged item without real sold prices.** Can't check? 🟡 with a tap link and the price that decides it.
+- 🟢 on tagged items now reads "BUY, cart it".
+- **Connection test** at the start of a trip.
+- **Buy card** after paying, so the listing starts from the same numbers.
+- Lots that could be split are judged on the lower profit.
+- STR moves from every aisle BUY to checkout (`str.lookup: checkout`; `buy_only` brings the old behavior back). Sold and active counts are reused.
+- Terapeak's own sell-through % is no longer compared with the STR bands; it's measured differently.
+- New `sold_check` settings and `docs.buy_log`.
+- Evals: `sold-not-checked`, `checkout-slow-seller`, `trip-start`; `str-no-browser` updated.
+
 ## 0.7.1 — 2026-12-25
 
 **Knows the store:** works out the store and city before asking.
