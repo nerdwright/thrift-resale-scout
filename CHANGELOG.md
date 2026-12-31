@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.2 — 2026-12-30
+
+**Save after every batch:** when the user's settings name a trip log, each batch is saved as it happens, passes included.
+
+- Why: saving waited for "wrap up" or a chat handoff, so a long store chat reached dozens of items with nothing saved.
+- New `references/trip-log.md`: results first, one record per chat, each reply kept word for word with the value believed at each step, and a plain saved / not saved line.
+- With no trip log named, nothing changes.
+- Eval: `trip-log-each-batch`.
+
 ## 0.8.1 — 2026-12-30
 
 **Setup gate:** a connected device can't be a BUY until there's proof a new owner can set it up.
