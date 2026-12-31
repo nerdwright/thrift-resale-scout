@@ -95,6 +95,8 @@ When a conversation starts with a carry-over block, adopt its settings, continue
 
 "Checkout" is different: it comes **before** paying and follows `buy-check.md` step 3. If the user asks for a wrap up with unpaid items and no checkout yet, offer checkout first. After paying, wrap up includes the buy cards.
 
+Saving to a trip log doesn't wait for this: it happens after every batch (`trip-log.md`).
+
 When the user says "wrap up", "trip summary", "summary", or "what did we buy":
 
 - Scope: items from this conversation on today's date only, unless the user asks for more. Say the scope in the first line.

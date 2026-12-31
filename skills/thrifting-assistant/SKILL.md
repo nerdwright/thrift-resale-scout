@@ -18,6 +18,7 @@ Read these references as you need them:
 - `references/settings.md` — what each rule key means, profiles, what-if and A/B. Read it when the user states a rule, pastes a settings block, or asks "what if".
 - `references/opportunity-scan.md` — **wide photos and videos of shelves, walls, tables, and cases, and the background of any photo:** how to find what the user didn't notice, box it on the photo, and give the one check that decides it. **Read it whenever a photo shows a store shelf, wall, table, or case.**
 - `references/haul-mode.md` — batches and multi-item photos: grouping, box lots, the haul board, tally, carry-over, wrap up. **Read it whenever a message has more than one item.**
+- `references/trip-log.md` — **when the user's settings or project instructions name a trip log:** save after every batch of verdicts, not only at wrap up. **Read it before the first verdict in a store.**
 - `references/identify.md` — general ID workflow (marks → maker → era → condition), plus tags, shoes, hats, QR codes
 - `references/price-and-fees.md` — search tiers, sell-through (STR) lookup through the user's browser, wearables fees (Poshmark, Vinted, sneakers)
 - `references/fakes-and-niche.md` — price-then-flag policy, faked brands, repro traps, collector value
